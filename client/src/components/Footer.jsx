@@ -21,13 +21,13 @@ const Footer = () => {
             </p>
             <div className="flex space-x-4">
               <Link
-                to="https://github.com/harysri/ImageLore"
+                to="https://github.com/harysri/Imagelore"
                 className="text-slate-400 hover:text-purple-400 transition-colors duration-300 transform hover:scale-110"
               >
                 <Github className="w-5 h-5" />
               </Link>
               <Link
-                to="https://github.com/harysri/ImageLore/blob/main/README.md"
+                to="https://github.com/harysri/Imagelore/blob/main/README.md"
                 className="text-slate-400 hover:text-purple-400 transition-colors duration-300 transform hover:scale-110"
               >
                 <BookOpen className="w-5 h-5" />
