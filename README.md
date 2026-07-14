@@ -165,8 +165,8 @@ ImageLore is a full-stack web application that harnesses the power of multiple A
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/harysri/imagelore.git
-   cd imagelore
+   git clone https://github.com/harysri/Imagelore.git
+   cd Imagelore
    ```
 
 2. **Install server dependencies**
