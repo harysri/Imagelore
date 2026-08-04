@@ -31,30 +31,6 @@ ImageLore is a full-stack web application that harnesses the power of multiple A
 
 ---
 
-## Screenshots
-
-```
-📂 screenshots/
-├── home.png
-├── image-generation.png
-├── image-analysis.png
-├── askademia.png
-├── image-to-voice.png
-├── login.png
-└── profile.png
-```
-
-| Page             | Screenshot                                      |
-| ---------------- | ----------------------------------------------- |
-| Home Page        | ![Home](./screenshots/home.png)                 |
-| Image Generation | ![Generate](./screenshots/image-generation.png) |
-| Image Analysis   | ![Analyze](./screenshots/image-analysis.png)    |
-| Askademia Chat   | ![Askademia](./screenshots/askademia.png)       |
-| Image to Voice   | ![Gallery](./screenshots/image-to-voice.png)    |
-| Login            | ![Login](./screenshots/login.png)               |
-| Signup           | ![Signup](./screenshots/signup.png)             |
-| Profile          | ![Profile](./screenshots/profile.png)           |
-
 ## Tech Stack
 
 | Layer           | Technology                                                              |
