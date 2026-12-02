@@ -2,52 +2,407 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* ============================================================
+   ImageLore design system
+   Light canvas, warm ink, single orange accent, generous radii.
+   ============================================================ */
+
+:root {
+  /* Ink & paper */
+  --ink: #231f20;
+  --ink-70: #231f20b3;
+  --ink-60: #231f2099;
+  --ink-50: #231f2080;
+  --ink-12: #231f201f;
+  --ink-08: #231f2014;
+  --ink-06: #231f200f;
+  --white: #ffffff;
+  --paper: #f7f7f7;
+  --paper-warm: #f2f2f0;
+  --footer: #fafafa;
+
+  /* Accents */
+  --orange: #ff832c;
+  --orange-deep: #ff6b00;
+  --green: #62e07f;
+  --yellow: #ffef5c;
+  --violet: #5546ff;
+  --violet-lt: #7f74ff;
+  --pink: #f39ae0;
+  --live: #2bb24c;
+  --danger: #c8471c; /* brand orange, darkened for AA text contrast */
+
+  /* Radii */
+  --r-sm: 14px;
+  --r-md: 28px;
+  --r-lg: 40px;
+  --r-xl: 56px;
+
+  /* Chromatic elevation */
+  --shadow-soft: 0 8px 24px #231f200f;
+  --shadow-card: 0 16px 40px #231f2014;
+  --shadow-hero: 0 40px 100px #231f201f;
+  --shadow-offset: 10px 10px 0 0 #5546ff;
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", Georgia, serif;
+  --font-body: "Instrument Sans", "Gill Sans", "Trebuchet MS", sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  /* Scale */
+  --display: clamp(2.75rem, 1.2rem + 5.6vw, 6rem);
+  --h2: clamp(2.25rem, 1.3rem + 3.4vw, 4.5rem);
+  --h3: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem);
+  --lead: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+
+  /* Layout */
+  --max: 1280px;
+  --gutter: clamp(16px, 5.5vw, 80px);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-body {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f5f5f5;
-  font-size: 16px;
-  color: #333;
-}
-a {
-  text-decoration: none;
-  color: inherit;
-}
-/* Global Animations */
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
   }
-  50% {
-    transform: translateY(-20px) rotate(180deg);
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--white);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  ::selection {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--orange-deep);
+    outline-offset: 2px;
   }
 }
 
-@keyframes float-slow {
-  0%,
-  100% {
-    transform: translateY(0) translateX(0);
+@layer components {
+  /* Page shell -------------------------------------------------- */
+  .shell {
+    width: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
   }
-  33% {
-    transform: translateY(-15px) translateX(10px);
+
+  .page {
+    min-height: 100vh;
+    background: var(--white);
+    color: var(--ink);
   }
-  66% {
-    transform: translateY(5px) translateX(-10px);
+
+  /* Typography helpers ----------------------------------------- */
+  .display {
+    font-family: var(--font-display);
+    font-size: var(--display);
+    font-weight: 600;
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+  }
+
+  .h2 {
+    font-family: var(--font-display);
+    font-size: var(--h2);
+    font-weight: 600;
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+  }
+
+  .h3 {
+    font-family: var(--font-display);
+    font-size: var(--h3);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .lead {
+    font-size: var(--lead);
+    line-height: 1.5;
+    color: var(--ink-70);
+  }
+
+  /* Mono eyebrow: a rule, then the label — no pill. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-60);
+  }
+
+  .eyebrow::before {
+    content: "";
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--ink-12);
+  }
+
+  .label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-60);
+    margin-bottom: 8px;
+  }
+
+  /* Buttons ---------------------------------------------------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 15px 26px;
+    min-height: 46px;
+    cursor: pointer;
+    transition:
+      background-color 0.2s var(--ease),
+      color 0.2s var(--ease),
+      border-color 0.2s var(--ease),
+      transform 0.2s var(--ease);
+  }
+
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--orange-deep);
+    color: var(--white);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: #e85f00;
+  }
+
+  .btn-ink {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .btn-ink:hover:not(:disabled) {
+    background: #3a3335;
+  }
+
+  .btn-quiet {
+    background: var(--white);
+    color: var(--ink);
+    border-color: var(--ink-12);
+  }
+
+  .btn-quiet:hover:not(:disabled) {
+    border-color: var(--ink-50);
+  }
+
+  .btn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    padding-block: 4px;
+    border-bottom: 1px solid var(--ink-12);
+    transition: border-color 0.2s var(--ease);
+  }
+
+  .btn-link:hover {
+    border-color: var(--orange-deep);
+  }
+
+  /* Surfaces --------------------------------------------------- */
+  .panel {
+    background: var(--paper);
+    border-radius: var(--r-md);
+    padding: clamp(24px, 4vw, 48px);
+  }
+
+  .panel-ink {
+    background: var(--ink);
+    color: var(--white);
+    border-radius: var(--r-md);
+    padding: clamp(24px, 4vw, 48px);
+  }
+
+  .panel-ink h1,
+  .panel-ink h2,
+  .panel-ink h3,
+  .panel-ink h4 {
+    color: var(--white);
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--ink-08);
+    border-radius: var(--r-sm);
+    padding: 24px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .hairline {
+    border-top: 1px solid var(--ink-12);
+  }
+
+  /* Forms ------------------------------------------------------ */
+  .field {
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--ink-12);
+    border-radius: var(--r-sm);
+    padding: 14px 16px;
+    transition:
+      border-color 0.2s var(--ease),
+      background-color 0.2s var(--ease);
+  }
+
+  .field::placeholder {
+    color: var(--ink-50);
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--ink);
+    background: var(--white);
+  }
+
+  .field-error {
+    border-color: var(--danger);
+  }
+
+  .field-with-icon {
+    padding-left: 46px;
+  }
+
+  /* Feedback --------------------------------------------------- */
+  .note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.45;
+    border-radius: var(--r-sm);
+    padding: 12px 14px;
+  }
+
+  .note-danger {
+    background: #c8471c14;
+    color: var(--danger);
+    border: 1px solid #c8471c33;
+  }
+
+  .note-ok {
+    background: #2bb24c14;
+    color: #1d7a34;
+    border: 1px solid #2bb24c33;
+  }
+
+  /* Accent blocks (capability swatches, no photography) --------- */
+  .swatch-orange {
+    background: var(--orange);
+    color: var(--ink);
+  }
+
+  .swatch-pink {
+    background: var(--pink);
+    color: var(--ink);
+  }
+
+  .swatch-yellow {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+
+  .swatch-green {
+    background: var(--green);
+    color: var(--ink);
+  }
+
+  .swatch-violet {
+    background: var(--violet);
+    color: var(--white);
+  }
+
+  .swatch-ink {
+    background: var(--ink);
+    color: var(--white);
   }
 }
 
-@keyframes gradient {
-  0%,
-  100% {
-    background-position: 0% 50%;
+/* Motion — quiet, no glow, no floating ornaments. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
-  50% {
-    background-position: 100% 50%;
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
@@ -56,111 +411,88 @@ a {
   100% {
     transform: translateX(0);
   }
-  10%,
-  30%,
-  50%,
-  70%,
-  90% {
-    transform: translateX(-5px);
-  }
   20%,
+  60% {
+    transform: translateX(-4px);
+  }
   40%,
-  60%,
   80% {
-    transform: translateX(5px);
+    transform: translateX(4px);
   }
-}
-
-@keyframes glow {
-  0%,
-  100% {
-    box-shadow: 0 0 5px rgba(34, 197, 94, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 20px rgba(34, 197, 94, 0.6);
-  }
-}
-
-@keyframes pulse-subtle {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.8;
-  }
-}
-
-@keyframes bounce-subtle {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-3px);
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(-5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pulse-soft {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.02);
-  }
-}
-
-.animate-float {
-  animation: float 5s ease-in-out infinite;
-}
-
-.animate-float-slow {
-  animation: float-slow 8s ease-in-out infinite;
-}
-
-.animate-gradient {
-  animation: gradient 3s ease infinite;
-  background-size: 300% 300%;
-}
-
-.animate-shake {
-  animation: shake 0.5s ease-in-out;
-}
-
-.animate-glow {
-  animation: glow 2s ease-in-out infinite;
-}
-
-.animate-pulse-subtle {
-  animation: pulse-subtle 2s ease-in-out infinite;
-}
-
-.animate-bounce-subtle {
-  animation: bounce-subtle 1s ease-in-out infinite;
 }
 
 .animate-fade-in {
-  animation: fade-in 0.3s ease-out;
+  animation: fade-in 0.3s var(--ease);
 }
 
-.animate-pulse-soft {
-  animation: pulse-soft 2s ease-in-out infinite;
+.animate-rise-in {
+  animation: rise-in 0.45s var(--ease);
 }
 
-/* For gradient buttons */
-.animate-gradient-button {
-  background-size: 200% 200%;
-  animation: gradient 2s ease infinite;
+.animate-shake {
+  animation: shake 0.4s var(--ease);
+}
+
+/* Scroll reveal — the same quiet rise, triggered by an intersection observer.
+   Animation (not transition) so it never collides with hover transitions. */
+.reveal {
+  opacity: 0;
+}
+
+.reveal.is-visible {
+  animation: rise-in 0.7s var(--ease) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+/* Level meter — reads as audio, not ornament. */
+@keyframes meter {
+  0%,
+  100% {
+    transform: scaleY(0.5);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.meter {
+  transform-origin: center;
+  animation: meter 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Scrollbar — neutral, no neon. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ink-12);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-50);
 }
