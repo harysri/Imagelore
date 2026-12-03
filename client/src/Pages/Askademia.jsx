@@ -2084,7 +2084,7 @@ const Askademia = () => {
           )}
 
           {/* Input Container */}
-          <div className="relative bg-paper border border-ink-12 rounded-panel shadow-card shadow-black/50 focus-within:border-ink-12 focus-within: transition-all duration-300">
+          <div className="relative bg-paper border border-ink-12 rounded-panel shadow-card focus-within:border-ink-50 transition-all duration-300">
             <div className="flex items-end gap-2 p-3">
               <button
                 onClick={toggleRecording}
@@ -2109,7 +2109,7 @@ const Askademia = () => {
                   placeholder={
                     streamingMessageId
                       ? "Wait for response to complete..."
-                      : "Ask anything about Math, Science, or History..."
+                      : "Ask a question…"
                   }
                   disabled={streamingMessageId !== null}
                   className="w-full bg-transparent text-ink-70 placeholder-ink-50 outline-none resize-none py-3 px-2 text-base leading-relaxed disabled:cursor-not-allowed"

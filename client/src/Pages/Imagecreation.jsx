@@ -995,7 +995,7 @@ const Imagecreation = () => {
       link.click();
       URL.revokeObjectURL(url);
       toast.success("Image Downloaded!");
-    } catch (e) {
+    } catch {
       toast.error("Failed to download image");
     } finally {
       setIsDownloading(false);
@@ -1011,7 +1011,7 @@ const Imagecreation = () => {
       setCopied(true);
       toast.success("Description copied to clipboard!");
       setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
+    } catch {
       toast.error("Failed to copy description");
     }
   };
@@ -1027,7 +1027,7 @@ const Imagecreation = () => {
       link.click();
       URL.revokeObjectURL(url);
       toast.success("Description exported!");
-    } catch (err) {
+    } catch {
       toast.error("Failed to export description");
     }
   };
@@ -1058,7 +1058,7 @@ const Imagecreation = () => {
           className={`mb-10 transition-all duration-700 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
         >
           <span className="eyebrow">Studio</span>
-          <h1 className="mt-4 font-display text-[clamp(2.25rem,1.6rem+3vw,3.75rem)] font-semibold leading-[0.95] tracking-[-0.05em]">
+          <h1 className="mt-3 font-display text-[clamp(1.75rem,1.4rem+1.4vw,2.5rem)] font-semibold leading-[1] tracking-[-0.04em]">
             Make a picture, or read one.
           </h1>
           <p className="mt-4 max-w-xl text-ink-70">
@@ -1113,15 +1113,15 @@ const Imagecreation = () => {
           {activeTab === "text-to-image" && (
             <div className="space-y-6 animate-fade-in">
               <div>
-                <label className="block text-ink font-medium text-2xl mb-3 ">
+                <label className="block text-ink font-medium text-lg mb-2.5">
                   Describe Your Vision
                 </label>
                 <textarea
                   value={textPrompt}
                   onChange={(e) => setTextPrompt(e.target.value)}
                   placeholder="E.g., A futuristic city at sunset with flying cars and neon lights..."
-                  className="w-full bg-paper border border-ink-12 rounded-soft px-4 py-3 text-ink placeholder-ink-50 focus:outline-none focus:ring-2 focus:ring-orange-deep focus:border-transparent transition-all min-h-32 resize-none text-xl "
-                  rows="4"
+                  className="w-full bg-paper border border-ink-12 rounded-soft px-4 py-3 text-ink placeholder-ink-50 focus:outline-none focus:ring-2 focus:ring-orange-deep focus:border-transparent transition-all min-h-[88px] resize-none text-base leading-relaxed"
+                  rows="3"
                 />
               </div>
               <div className="flex justify-between items-center animate-fade-in ">
@@ -1150,12 +1150,12 @@ const Imagecreation = () => {
               </div>
               {generatedImage && (
                 <div className="mt-8 bg-paper rounded-soft p-6 border border-ink-12 fade-in-scale">
-                  <div className="flex justify-between items-center mb-4 animate-fade-in">
+                  <div className="mb-4 flex flex-col gap-3 animate-fade-in sm:flex-row sm:items-center sm:justify-between">
                     <h3 className="text-ink-70 font-bold text-xl flex items-center">
                       <FileImage className="w-6 h-6 mr-2 text-orange-deep" />{" "}
                       Generated Image
                     </h3>
-                    <div className="flex space-x-2">
+                    <div className="flex flex-wrap gap-2">
                       <button
                         onClick={saveImageToGallery}
                         disabled={isSaving || isSaved}
@@ -1195,11 +1195,11 @@ const Imagecreation = () => {
                       </button>
                     </div>
                   </div>
-                  <div className="relative animate-fade-in">
+                  <div className="relative mx-auto w-fit max-w-full animate-fade-in">
                     <img
                       src={generatedImage}
                       alt="Generated"
-                      className="w-full rounded-soft shadow-card transition-all duration-500 hover:scale-[1.02]"
+                      className="block max-h-[420px] w-auto max-w-full rounded-soft shadow-card"
                     />
                     <div className="absolute bottom-4 left-4 right-4 bg-ink/10 rounded-soft p-3">
                       <p className="text-ink-70 text-sm italic">
@@ -1225,20 +1225,20 @@ const Imagecreation = () => {
             <div className="space-y-6 animate-fade-in">
               {!uploadedImage ? (
                 <div className="animate-fade-in">
-                  <label className="block text-ink font-medium text-xl mb-3 ">
+                  <label className="block text-ink font-medium text-lg mb-2.5">
                     Upload Your Image
                   </label>
                   <div
                     onDragOver={handleDragOver}
                     onDragLeave={handleDragLeave}
                     onDrop={(e) => handleDrop(e, "describe")}
-                    className={`border-2 border-dashed rounded-soft p-12 text-center transition-all duration-300 animate-fade-in ${isDragging ? "border-ink bg-orange/10 scale-105" : "border-ink-12 hover:border-ink bg-paper"}`}
+                    className={`border-2 border-dashed rounded-soft p-8 text-center transition-all duration-300 animate-fade-in ${isDragging ? "border-ink bg-orange/10 scale-105" : "border-ink-12 hover:border-ink bg-paper"}`}
                   >
-                    <Upload className="w-16 h-16 text-ink-60 mx-auto mb-4 " />
-                    <p className="text-ink-70 text-lg mb-2 animate-fade-in ">
+                    <Upload className="w-10 h-10 text-ink-60 mx-auto mb-3" />
+                    <p className="text-ink-70 text-base mb-1.5 animate-fade-in">
                       Drag and drop your image here
                     </p>
-                    <p className="text-ink-70 text-sm mb-4 animate-fade-in ">
+                    <p className="text-ink-70 text-sm mb-3 animate-fade-in">
                       or
                     </p>
                     <label className="btn btn-quiet cursor-pointer animate-fade-in">
@@ -1255,14 +1255,14 @@ const Imagecreation = () => {
               ) : (
                 <div className="space-y-6">
                   <div className="bg-paper rounded-soft p-6 border border-ink-12 fade-in-scale">
-                    <div className="flex justify-between items-center mb-4 animate-fade-in">
+                    <div className="mb-4 flex flex-col gap-2 animate-fade-in sm:flex-row sm:items-center sm:justify-between">
                       <h3 className="text-ink-70 font-bold text-xl flex items-center">
                         <FileImage className="w-6 h-6 mr-2 text-orange-deep " />{" "}
                         Uploaded Image
                       </h3>
                       <button
                         onClick={resetUploadSection}
-                        className="text-ink-70 hover:text-ink transition-all duration-300 flex items-center hover:scale-110"
+                        className="w-fit text-ink-70 hover:text-ink transition-all duration-300 flex items-center hover:scale-110"
                       >
                         <X className="w-5 h-5 mr-1" /> Remove
                       </button>
@@ -1271,7 +1271,7 @@ const Imagecreation = () => {
                       <img
                         src={uploadedImage}
                         alt="Uploaded"
-                        className="max-w-full max-h-96 object-contain rounded-soft shadow-card bg-paper transition-all duration-500 hover:scale-[1.02]"
+                        className="max-h-72 max-w-full object-contain rounded-soft shadow-card bg-paper transition-all duration-500 hover:scale-[1.02]"
                       />
                     </div>
                   </div>
@@ -1294,12 +1294,12 @@ const Imagecreation = () => {
                     </div>
                   ) : imageDescription ? (
                     <div className="bg-paper rounded-soft p-6 border border-ink-12 fade-in-scale">
-                      <div className="flex justify-between items-center mb-4 animate-fade-in">
+                      <div className="mb-4 flex flex-col gap-3 animate-fade-in sm:flex-row sm:items-center sm:justify-between">
                         <h3 className="text-ink-70 font-bold text-xl flex items-center">
                           <FileText className="w-6 h-6 mr-2 text-orange-deep" />{" "}
                           Image Analysis
                         </h3>
-                        <div className="flex space-x-2 slide-in-right">
+                        <div className="flex flex-wrap gap-2 slide-in-right">
                           <button
                             onClick={copyToClipboard}
                             className="btn btn-ink !py-2 !px-4 !text-sm flex items-center"
@@ -1343,20 +1343,20 @@ const Imagecreation = () => {
             <div className="space-y-6 animate-fade-in">
               {!uploadedImage ? (
                 <div className="animate-fade-in">
-                  <label className="block text-ink font-medium text-xl mb-3 ">
+                  <label className="block text-ink font-medium text-lg mb-2.5">
                     Upload Image for Voice Narration
                   </label>
                   <div
                     onDragOver={handleDragOver}
                     onDragLeave={handleDragLeave}
                     onDrop={(e) => handleDrop(e, "voice")}
-                    className={`border-2 border-dashed rounded-soft p-12 text-center transition-all duration-300 animate-fade-in ${isDragging ? "border-ink bg-orange/10 scale-105" : "border-ink-12 hover:border-ink bg-paper"}`}
+                    className={`border-2 border-dashed rounded-soft p-8 text-center transition-all duration-300 animate-fade-in ${isDragging ? "border-ink bg-orange/10 scale-105" : "border-ink-12 hover:border-ink bg-paper"}`}
                   >
-                    <Volume2 className="w-16 h-16 text-ink-60 mx-auto mb-4 " />
-                    <p className="text-ink-70 text-lg mb-2 animate-fade-in ">
+                    <Volume2 className="w-10 h-10 text-ink-60 mx-auto mb-3" />
+                    <p className="text-ink-70 text-base mb-1.5 animate-fade-in">
                       Drop an image to hear its description
                     </p>
-                    <p className="text-ink-70 text-sm mb-4 animate-fade-in ">
+                    <p className="text-ink-70 text-sm mb-3 animate-fade-in">
                       or
                     </p>
                     <label className="btn btn-quiet cursor-pointer animate-fade-in">
@@ -1374,14 +1374,14 @@ const Imagecreation = () => {
                 <div className="space-y-6">
                   {/* Image Preview */}
                   <div className="bg-paper rounded-soft p-6 border border-ink-12 fade-in-scale">
-                    <div className="flex justify-between items-center mb-4 animate-fade-in">
+                    <div className="mb-4 flex flex-col gap-2 animate-fade-in sm:flex-row sm:items-center sm:justify-between">
                       <h3 className="text-ink-70 font-bold text-xl flex items-center">
                         <FileImage className="w-6 h-6 mr-2 text-orange-deep " />{" "}
                         Source Image
                       </h3>
                       <button
                         onClick={resetUploadSection}
-                        className="text-ink-70 hover:text-ink transition-all duration-300 flex items-center hover:scale-110"
+                        className="w-fit text-ink-70 hover:text-ink transition-all duration-300 flex items-center hover:scale-110"
                       >
                         <X className="w-5 h-5 mr-1" /> Remove
                       </button>
@@ -1390,7 +1390,7 @@ const Imagecreation = () => {
                       <img
                         src={uploadedImage}
                         alt="Uploaded"
-                        className="max-w-full max-h-64 object-contain rounded-soft shadow-card bg-paper"
+                        className="max-h-56 max-w-full object-contain rounded-soft shadow-card bg-paper"
                       />
                     </div>
                   </div>
@@ -1425,7 +1425,7 @@ const Imagecreation = () => {
                   {/* Audio Player Result */}
                   {voiceAudioUrl && !voiceLoading && (
                     <div className="bg-paper rounded-soft p-6 border border-ink-12 fade-in-scale">
-                      <div className="flex items-center justify-between mb-4 animate-fade-in">
+                      <div className="mb-4 flex flex-col gap-3 animate-fade-in sm:flex-row sm:items-center sm:justify-between">
                         <h3 className="text-ink-70 font-bold text-xl flex items-center">
                           <Volume2 className="w-6 h-6 mr-2 text-orange-deep" />{" "}
                           Voice Description
@@ -1433,7 +1433,7 @@ const Imagecreation = () => {
                         <a
                           href={voiceAudioUrl}
                           download="image-description.mp3"
-                          className="bg-ink-08 hover:bg-ink-08 text-ink px-3 py-1 rounded-soft text-sm flex items-center transition-colors"
+                          className="w-fit bg-ink-08 hover:bg-ink-08 text-ink px-3 py-1 rounded-soft text-sm flex items-center transition-colors"
                         >
                           <Download className="w-4 h-4 mr-1" /> Download MP3
                         </a>
