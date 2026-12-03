@@ -19,7 +19,7 @@ const Home = () => {
     {
       key: "text-image",
       tab: "Text to image",
-      icon: <Wand2 className="w-5 h-5" />,
+      icon: <Wand2 className="w-4 h-4" />,
       kicker: "Describe it, render it",
       title: "Type a scene and get the frame",
       desc: "Write the picture you have in mind — light, subject, mood — and Stable Diffusion XL renders it in seconds. Every render lands in your private gallery, ready to download.",
@@ -35,7 +35,7 @@ const Home = () => {
     {
       key: "image-text",
       tab: "Image to description",
-      icon: <FileText className="w-5 h-5" />,
+      icon: <FileText className="w-4 h-4" />,
       kicker: "Upload, then read",
       title: "A second pair of eyes for any image",
       desc: "Drop in a photograph, a diagram, or a screenshot. Gemini reads what is actually there and writes it back as a description you can reuse for alt text, captions, or notes.",
@@ -51,7 +51,7 @@ const Home = () => {
     {
       key: "image-voice",
       tab: "Image to voice",
-      icon: <Volume2 className="w-5 h-5" />,
+      icon: <Volume2 className="w-4 h-4" />,
       kicker: "Listen instead of reading",
       title: "Narration that plays over the picture",
       desc: "The description becomes spoken audio through Kokoro, so an image can be listened to. Useful for accessibility passes, audio guides, and anyone who would rather hear it.",
@@ -67,7 +67,7 @@ const Home = () => {
     {
       key: "askademia",
       tab: "Askademia",
-      icon: <Sparkles className="w-5 h-5" />,
+      icon: <Sparkles className="w-4 h-4" />,
       kicker: "The study half",
       title: "A tutor that shows the working",
       desc: "Ask about an equation, a reaction, or a treaty. Askademia answers in steps with the reasoning kept visible, so you can follow it rather than copy it.",
@@ -200,7 +200,7 @@ const Home = () => {
   return (
     <div className="page">
       {/* Hero */}
-      <section className="shell pt-6 pb-20 md:pt-12 md:pb-28">
+      <section className="shell pt-6 pb-14 md:pt-10 md:pb-20">
         <div className="grid md:grid-cols-12 gap-12 md:gap-8 items-start">
           <div className="md:col-span-7">
             <span className="eyebrow reveal">
@@ -323,7 +323,7 @@ const Home = () => {
       </section>
 
       {/* Statement */}
-      <section className="shell pb-20 md:pb-28">
+      <section className="shell pb-14 md:pb-20">
         <div className="grid md:grid-cols-12 gap-10 md:gap-8">
           <h2 className="h2 md:col-span-5 reveal">
             Two directions,
@@ -350,7 +350,7 @@ const Home = () => {
       </section>
 
       {/* Capabilities — a ruled list, not a card grid */}
-      <section className="shell pb-20 md:pb-28">
+      <section className="shell pb-14 md:pb-20">
         <div className="flex items-end justify-between gap-6 mb-10 reveal">
           <h2 className="h2 max-w-xl">What you can do here</h2>
           <span className="hidden md:block font-mono text-[11px] uppercase tracking-[0.16em] text-ink-50 pb-3">
@@ -382,7 +382,7 @@ const Home = () => {
       </section>
 
       {/* Tools switcher — replaces the carousel */}
-      <section className="shell pb-20 md:pb-28">
+      <section className="shell pb-14 md:pb-20">
         <div
           className="grid md:grid-cols-12 gap-10 md:gap-8 items-start"
           onMouseEnter={() => setPaused(true)}
@@ -408,14 +408,14 @@ const Home = () => {
                     setActiveTool(i);
                     setAutoAdvance(false);
                   }}
-                  className={`flex items-center gap-3 px-4 py-3.5 rounded-soft text-left transition-colors duration-200 ${
+                  className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-soft text-left transition-colors duration-200 ${
                     i === activeTool
                       ? "bg-ink text-white"
                       : "text-ink-70 hover:bg-paper"
                   }`}
                 >
                   {tool.icon}
-                  <span className="text-[15px] font-medium">{tool.tab}</span>
+                  <span className="text-sm font-medium">{tool.tab}</span>
                 </button>
               ))}
             </div>
@@ -424,7 +424,7 @@ const Home = () => {
           <div className="md:col-span-7 md:col-start-6">
             <div
               key={tools[activeTool].key}
-              className={`${tools[activeTool].surface} rounded-plate p-7 md:p-10 animate-rise-in`}
+              className={`${tools[activeTool].surface} rounded-plate p-5 md:p-7 animate-rise-in`}
             >
               <span
                 className={`font-mono text-[11px] uppercase tracking-[0.16em] ${
@@ -435,11 +435,11 @@ const Home = () => {
               >
                 {tools[activeTool].kicker}
               </span>
-              <h3 className="mt-4 font-display text-[clamp(1.6rem,1.1rem+1.6vw,2.4rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
+              <h3 className="mt-3 font-display text-[clamp(1.35rem,1rem+1.1vw,1.9rem)] font-semibold leading-[1.04] tracking-[-0.04em]">
                 {tools[activeTool].title}
               </h3>
               <p
-                className={`mt-4 max-w-lg leading-relaxed ${
+                className={`mt-3 max-w-lg text-[15px] leading-relaxed ${
                   tools[activeTool].key === "askademia"
                     ? "text-white/80"
                     : "text-ink-70"
@@ -448,7 +448,7 @@ const Home = () => {
                 {tools[activeTool].desc}
               </p>
 
-              <figure className="mt-7">
+              <figure className="mt-5">
                 <img
                   src={tools[activeTool].image.src}
                   alt={tools[activeTool].image.alt}
@@ -456,7 +456,7 @@ const Home = () => {
                   height={750}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-40 sm:h-48 object-cover rounded-soft"
+                  className="w-full h-28 sm:h-36 object-cover rounded-soft"
                 />
                 <figcaption
                   className={`mt-3 font-mono text-[11px] uppercase tracking-[0.14em] ${
@@ -470,7 +470,7 @@ const Home = () => {
               </figure>
               <Link
                 to={tools[activeTool].to}
-                className={`mt-8 inline-flex items-center gap-2 font-medium border-b pb-0.5 transition-colors ${
+                className={`mt-6 inline-flex items-center gap-2 font-medium border-b pb-0.5 transition-colors ${
                   tools[activeTool].key === "askademia"
                     ? "text-white border-white/40 hover:border-white"
                     : "text-ink border-ink-50 hover:border-ink"
@@ -517,8 +517,8 @@ const Home = () => {
       </section>
 
       {/* One session, start to finish */}
-      <section className="shell pb-20 md:pb-28">
-        <div className="grid md:grid-cols-12 gap-10 md:gap-8 items-end mb-12">
+      <section className="shell pb-14 md:pb-20">
+        <div className="grid md:grid-cols-12 gap-10 md:gap-8 items-end mb-10">
           <h2 className="h2 md:col-span-6 reveal">How a session works</h2>
           <p
             className="md:col-span-5 md:col-start-8 text-ink-70 leading-relaxed reveal"
@@ -616,7 +616,7 @@ const Home = () => {
       </section>
 
       {/* Askademia */}
-      <section className="shell pb-20 md:pb-28">
+      <section className="shell pb-14 md:pb-20">
         <div className="bg-paper-warm rounded-stage p-7 md:p-14 reveal">
           <div className="grid md:grid-cols-12 gap-10 md:gap-8">
             <div
@@ -668,7 +668,7 @@ const Home = () => {
       </section>
 
       {/* Closing band */}
-      <section className="shell pb-20 md:pb-28">
+      <section className="shell pb-14 md:pb-20">
         <div className="bg-ink rounded-plate px-7 py-12 md:px-14 md:py-16 reveal">
           <div className="grid md:grid-cols-12 gap-8 items-end">
             <h2 className="h2 md:col-span-7 text-white">
