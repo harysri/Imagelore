@@ -802,7 +802,7 @@ function Profile() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
+      <div className="min-h-[calc(100dvh-72px)] bg-white flex items-center justify-center">
         <div className="text-ink-70 text-xl flex items-center space-x-3">
           <div className="w-8 h-8 border-4 border-ink border-t-transparent rounded-full animate-spin"></div>
           <span>Loading profile...</span>
@@ -815,14 +815,12 @@ function Profile() {
     <div className="page relative">
       {/* Background Ambience */}
 
-      <div className="shell py-16 relative z-10">
+      <div className="shell py-12 relative z-10">
         {/* Header */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-10">
           <span className="eyebrow">Your Profile</span>
-          <h1 className="font-display text-[clamp(2.25rem,1.6rem+2.4vw,3.5rem)] font-semibold tracking-[-0.05em] leading-none">
-            Profile Settings
-          </h1>
-          <p className="text-ink-70 text-lg">
+          <h1 className="h2">Profile Settings</h1>
+          <p className="text-ink-70 text-base">
             Manage your account information and saved images
           </p>
         </div>

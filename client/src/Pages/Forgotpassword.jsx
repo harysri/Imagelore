@@ -234,8 +234,8 @@ const ForgotPassword = () => {
     <div className="page relative">
       {/* Background Ambience */}
 
-      <div className="shell py-16 flex items-center justify-center min-h-[80vh]">
-        <div className="w-full max-w-md">
+      <div className="shell flex min-h-[calc(100dvh-72px)] items-center justify-center py-10">
+        <div className="auth-card">
           {/* Back to Login Link */}
           <Link
             to="/login"
@@ -246,17 +246,17 @@ const ForgotPassword = () => {
           </Link>
 
           {/* Main Card */}
-          <div className="bg-white rounded-panel border border-ink-12 shadow-card overflow-hidden">
+          <div className="bg-white rounded-soft border border-ink-12 shadow-card overflow-hidden">
             {/* STEP 1: Email Input */}
             {step === "email" && (
               <>
-                <div className="p-8 pb-6 border-b border-ink-08">
+                <div className="p-6 pb-5 border-b border-ink-08">
                   <div className="flex justify-center mb-4">
-                    <div className="bg-brand-yellow w-14 h-14 rounded-full flex items-center justify-center">
+                    <div className="bg-brand-yellow w-12 h-12 rounded-full flex items-center justify-center">
                       <Mail className="w-6 h-6 text-ink" />
                     </div>
                   </div>
-                  <h1 className="text-3xl font-extrabold text-ink mb-2">
+                  <h1 className="text-2xl font-semibold tracking-[-0.02em] text-ink mb-1">
                     Forgot Password?
                   </h1>
                   <p className="text-ink-70 text-center text-sm">
@@ -264,7 +264,7 @@ const ForgotPassword = () => {
                   </p>
                 </div>
 
-                <form onSubmit={handleSendOTP} className="p-8">
+                <form onSubmit={handleSendOTP} className="p-6">
                   <div className="mb-6">
                     <label className="flex items-center text-sm font-semibold text-orange-deep mb-3">
                       <Mail className="w-4 h-4 mr-2" />
@@ -281,7 +281,7 @@ const ForgotPassword = () => {
                   </div>
 
                   {error && (
-                    <div className="mb-6 p-4 bg-brand-danger/10 border border-brand-danger/30 rounded-xl">
+                    <div className="mb-4 p-3 bg-brand-danger/10 border border-brand-danger/30 rounded-soft">
                       <p className="text-brand-danger text-sm">{error}</p>
                     </div>
                   )}
@@ -310,13 +310,13 @@ const ForgotPassword = () => {
             {/* STEP 2: OTP Verification */}
             {step === "otp" && (
               <>
-                <div className="p-8 pb-6 border-b border-ink-08">
+                <div className="p-6 pb-5 border-b border-ink-08">
                   <div className="flex justify-center mb-4">
-                    <div className="bg-brand-yellow w-14 h-14 rounded-full flex items-center justify-center">
+                    <div className="bg-brand-yellow w-12 h-12 rounded-full flex items-center justify-center">
                       <Key className="w-6 h-6 text-ink" />
                     </div>
                   </div>
-                  <h1 className="text-3xl font-extrabold text-ink mb-2">
+                  <h1 className="text-2xl font-semibold tracking-[-0.02em] text-ink mb-1">
                     Enter Verification Code
                   </h1>
                   <p className="text-ink-70 text-center text-sm">
@@ -328,7 +328,7 @@ const ForgotPassword = () => {
                   </p>
                 </div>
 
-                <form onSubmit={handleVerifyOTP} className="p-8">
+                <form onSubmit={handleVerifyOTP} className="p-6">
                   <div className="mb-6">
                     <label className="block text-sm font-semibold text-brand-violet mb-4 text-center">
                       Enter 6-Digit Code
@@ -346,7 +346,7 @@ const ForgotPassword = () => {
                           }
                           onKeyDown={(e) => handleOTPKeyDown(index, e)}
                           onPaste={index === 0 ? handleOTPPaste : undefined}
-                          className="w-12 h-14 text-center text-2xl font-bold bg-paper border border-ink-12 rounded-soft text-ink focus:outline-none focus:border-ink-12 focus:ring-2 focus:ring-brand-violet transition-all duration-300"
+                          className="w-11 h-12 text-center text-xl font-bold bg-paper border border-ink-12 rounded-soft text-ink focus:outline-none focus:border-ink-12 focus:ring-2 focus:ring-brand-violet transition-all duration-300"
                         />
                       ))}
                     </div>
@@ -372,7 +372,7 @@ const ForgotPassword = () => {
                   </div>
 
                   {error && (
-                    <div className="mb-6 p-4 bg-brand-danger/10 border border-brand-danger/30 rounded-xl">
+                    <div className="mb-4 p-3 bg-brand-danger/10 border border-brand-danger/30 rounded-soft">
                       <p className="text-brand-danger text-sm">{error}</p>
                     </div>
                   )}
@@ -409,13 +409,13 @@ const ForgotPassword = () => {
             {/* STEP 3: New Password */}
             {step === "password" && (
               <>
-                <div className="p-8 pb-6 border-b border-ink-08">
+                <div className="p-6 pb-5 border-b border-ink-08">
                   <div className="flex justify-center mb-4">
-                    <div className="bg-brand-yellow w-14 h-14 rounded-full flex items-center justify-center">
+                    <div className="bg-brand-yellow w-12 h-12 rounded-full flex items-center justify-center">
                       <Lock className="w-6 h-6 text-ink" />
                     </div>
                   </div>
-                  <h1 className="text-3xl font-extrabold text-ink mb-2">
+                  <h1 className="text-2xl font-semibold tracking-[-0.02em] text-ink mb-1">
                     Create New Password
                   </h1>
                   <p className="text-ink-70 text-center text-sm">
@@ -423,7 +423,7 @@ const ForgotPassword = () => {
                   </p>
                 </div>
 
-                <form onSubmit={handleResetPassword} className="p-8">
+                <form onSubmit={handleResetPassword} className="p-6">
                   <div className="mb-6">
                     <label className="flex items-center text-sm font-semibold text-brand-live mb-3">
                       <Lock className="w-4 h-4 mr-2" />
@@ -483,7 +483,7 @@ const ForgotPassword = () => {
                   </div>
 
                   {error && (
-                    <div className="mb-6 p-4 bg-brand-danger/10 border border-brand-danger/30 rounded-xl">
+                    <div className="mb-4 p-3 bg-brand-danger/10 border border-brand-danger/30 rounded-soft">
                       <p className="text-brand-danger text-sm">{error}</p>
                     </div>
                   )}
@@ -511,13 +511,13 @@ const ForgotPassword = () => {
 
             {/* STEP 4: Success */}
             {step === "success" && (
-              <div className="p-8 text-center">
+              <div className="p-6 text-center">
                 <div className="flex justify-center mb-6">
-                  <div className="bg-paper w-20 h-20 rounded-full flex items-center justify-center shadow-soft animate-bounce">
+                  <div className="bg-paper w-16 h-16 rounded-full flex items-center justify-center shadow-soft animate-bounce">
                     <CheckCircle className="w-10 h-10 text-ink-70" />
                   </div>
                 </div>
-                <h2 className="text-2xl font-bold text-ink mb-3">
+                <h2 className="text-xl font-semibold tracking-[-0.02em] text-ink mb-2">
                   Password Reset Successful!
                 </h2>
                 <p className="text-ink-70 mb-6">
@@ -537,7 +537,7 @@ const ForgotPassword = () => {
           </div>
 
           {/* Help Text */}
-          <div className="mt-6 text-center">
+          <div className="mt-5 text-center">
             <p className="text-ink-70 text-sm">
               Need help? Contact our{" "}
               <a
