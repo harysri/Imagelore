@@ -122,52 +122,118 @@ const upload = multer({
   },
 });
 
-const HF_TOKEN = process.env.HF_API_KEY;
-
 /**
  * ------------------------------------------------------
  * ROUTE 1: TEXT → IMAGE
  * ------------------------------------------------------
  */
+/*
+ * Previous Hugging Face integration retained for reference:
+ *
+ * router.post("/generate-image", async (req, res) => {
+ *   try {
+ *     const { prompt } = req.body;
+ *     const response = await fetch(
+ *       "https://router.huggingface.co/together/v1/images/generations",
+ *       {
+ *         headers: {
+ *           Authorization: `Bearer ${process.env.HF_API_KEY}`,
+ *           "Content-Type": "application/json",
+ *         },
+ *         method: "POST",
+ *         body: JSON.stringify({
+ *           model: "stabilityai/stable-diffusion-xl-base-1.0",
+ *           prompt,
+ *           response_format: "b64_json",
+ *         }),
+ *       },
+ *     );
+ *
+ *     if (!response.ok) {
+ *       const errBody = await response.text();
+ *       throw new Error(`API error ${response.status}: ${errBody}`);
+ *     }
+ *
+ *     const result = await response.json();
+ *     if (!result?.data?.[0]?.b64_json) {
+ *       throw new Error("Invalid response: missing b64_json");
+ *     }
+ *
+ *     res.json({
+ *       success: true,
+ *       image: `data:image/png;base64,${result.data[0].b64_json}`,
+ *     });
+ *   } catch (error) {
+ *     console.error("Error generating image:", error);
+ *     res.status(500).json({
+ *       success: false,
+ *       message: "Image generation failed",
+ *       error: error.message,
+ *     });
+ *   }
+ * });
+ */
+
+const CLOUDFLARE_API_TOKEN = process.env.CLOUDFLARE_API_TOKEN;
+const CLOUDFLARE_ACCOUNT_ID = process.env.CLOUDFLARE_ACCOUNT_ID;
+const CLOUDFLARE_IMAGE_MODEL =
+  process.env.CLOUDFLARE_IMAGE_MODEL || "@cf/black-forest-labs/flux-2-klein-4b";
+
 router.post("/generate-image", async (req, res) => {
   try {
-    const { prompt } = req.body;
-    // console.log("Received prompt:", prompt);
+    const prompt = req.body?.prompt;
+    if (typeof prompt !== "string" || !prompt.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "A non-empty prompt is required",
+      });
+    }
+
+    if (!CLOUDFLARE_API_TOKEN || !CLOUDFLARE_ACCOUNT_ID) {
+      return res.status(500).json({
+        success: false,
+        message:
+          "Cloudflare Workers AI is not configured. Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.",
+      });
+    }
+
+    const formData = new FormData();
+    formData.append("prompt", prompt.trim());
 
     const response = await fetch(
-      "https://router.huggingface.co/together/v1/images/generations",
+      `https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/run/${CLOUDFLARE_IMAGE_MODEL}`,
       {
         headers: {
-          Authorization: `Bearer ${HF_TOKEN}`,
-          "Content-Type": "application/json",
+          Authorization: `Bearer ${CLOUDFLARE_API_TOKEN}`,
         },
         method: "POST",
-        body: JSON.stringify({
-          model: "stabilityai/stable-diffusion-xl-base-1.0",
-          prompt,
-          response_format: "b64_json",
-        }),
+        body: formData,
       },
     );
 
-    if (!response.ok) {
-      const errBody = await response.text();
-      throw new Error(`API error ${response.status}: ${errBody}`);
-    }
-
     const result = await response.json();
-
-    if (!result?.data?.[0]?.b64_json) {
-      throw new Error("Invalid response: missing b64_json");
+    if (!response.ok || result?.success === false) {
+      const details = Array.isArray(result?.errors)
+        ? result.errors
+            .map((error) => error.message)
+            .filter(Boolean)
+            .join("; ")
+        : "";
+      throw new Error(details || `Cloudflare API error (${response.status})`);
     }
 
-    res.json({
+    const imageBase64 = result?.result?.image;
+    if (typeof imageBase64 !== "string" || !imageBase64) {
+      throw new Error("Invalid Cloudflare response: missing result.image");
+    }
+
+    return res.json({
       success: true,
-      image: `data:image/png;base64,${result.data[0].b64_json}`,
+      image: `data:image/png;base64,${imageBase64}`,
     });
   } catch (error) {
     console.error("Error generating image:", error);
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: "Image generation failed",
       error: error.message,
@@ -204,7 +270,7 @@ router.post("/describe-image", upload.single("image"), async (req, res) => {
     let result;
     try {
       result = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
+        model: "gemini-3.5-flash-lite",
         contents,
       });
     } catch (err) {
@@ -271,7 +337,7 @@ router.post("/image-to-voice", upload.single("image"), async (req, res) => {
       ];
 
       const result = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
+        model: "gemini-3.5-flash-lite",
 
         contents,
       });
