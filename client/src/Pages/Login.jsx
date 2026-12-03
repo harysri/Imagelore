@@ -158,36 +158,32 @@ const Login = () => {
   };
 
   return (
-    <div className="page flex min-h-[calc(100vh-72px)] items-center justify-center px-gutter py-8">
+    <div className="page flex min-h-[calc(100dvh-72px)] items-center justify-center px-gutter py-10">
       <div
-        className={`w-full max-w-md transition-all duration-700 transform ${
-          mounted ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
+        className={`auth-card transition-all duration-700 ${
+          mounted ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
         }`}
       >
         {/* Logo and Title */}
-        <div className="mb-8">
+        <div className="mb-6">
           <span className="eyebrow">Sign in</span>
-          <h1 className="mt-4 font-display text-[2.75rem] font-extrabold tracking-[-0.06em] leading-none text-ink">
+          <h1 className="mt-3 font-display text-2xl font-semibold tracking-[-0.04em] leading-none text-ink">
             ImageLore
           </h1>
-          <p className="mt-3 text-ink-70">
+          <p className="mt-2 text-sm text-ink-70">
             Welcome back. Log in to keep creating.
           </p>
         </div>
 
         {/* Login Form */}
-        <div
-          className={`bg-white rounded-panel p-7 md:p-8 border border-ink-12 shadow-card transition-all duration-700 delay-200 transform ${
-            mounted ? "scale-100" : "scale-95"
-          }`}
-        >
-          <h2 className="text-2xl font-bold text-ink mb-6 text-center ">
-            Login
+        <div className="bg-white rounded-soft p-6 border border-ink-12 shadow-card">
+          <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-ink">
+            Log in
           </h2>
 
           {/* Error Message */}
           {error && (
-            <div className="mb-6 p-4 bg-brand-danger/10 border border-brand-danger/30 rounded-soft animate-shake">
+            <div className="mt-4 p-3 bg-brand-danger/10 border border-brand-danger/30 rounded-soft animate-shake">
               <div className="flex items-center">
                 <AlertCircle className="w-5 h-5 text-brand-danger mr-2" />
                 <p className="text-brand-danger text-sm">{error}</p>
@@ -197,7 +193,7 @@ const Login = () => {
 
           {/* Success Message */}
           {success && (
-            <div className="mb-6 p-4 bg-brand-live/10 border border-brand-live/30 rounded-soft ">
+            <div className="mt-4 p-3 bg-brand-live/10 border border-brand-live/30 rounded-soft">
               <div className="flex items-center">
                 <CheckCircle className="w-5 h-5 text-brand-live mr-2 " />
                 <p className="text-brand-live text-sm">{success}</p>
@@ -206,18 +202,18 @@ const Login = () => {
           )}
 
           <form onSubmit={handleSubmit}>
-            <div className="space-y-6">
+            <div className="space-y-4 mt-5">
               {/* Email Field */}
-              <div className="transition-all duration-300 hover:transform hover:scale-[1.01]">
+              <div>
                 <label
                   htmlFor="email"
-                  className="block text-base font-medium text-ink-70 mb-2"
+                  className="block text-sm font-medium text-ink-70 mb-1.5"
                 >
                   Email Address
                 </label>
                 <div className="relative">
                   <Mail
-                    className={`absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 transition-colors duration-300 ${
+                    className={`absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 transition-colors duration-300 ${
                       fieldErrors.email ? "text-brand-danger" : "text-ink-70"
                     }`}
                   />
@@ -227,11 +223,9 @@ const Login = () => {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className={`w-full bg-paper border text-base ${
-                      fieldErrors.email
-                        ? "border-brand-danger/50 focus:ring-brand-danger"
-                        : "border-ink-12 focus:ring-orange-deep"
-                    } rounded-soft pl-11 pr-4 py-3 text-ink placeholder-ink-50 focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-300 hover:border-ink-12`}
+                    className={`field field-with-icon ${
+                      fieldErrors.email ? "field-error" : ""
+                    }`}
                     placeholder="Enter your email"
                     required
                   />
@@ -245,16 +239,16 @@ const Login = () => {
               </div>
 
               {/* Password Field */}
-              <div className="transition-all duration-300 hover:transform hover:scale-[1.01]">
+              <div>
                 <label
                   htmlFor="password"
-                  className="block text-base font-medium text-ink-70 mb-2"
+                  className="block text-sm font-medium text-ink-70 mb-1.5"
                 >
                   Password
                 </label>
                 <div className="relative">
                   <Lock
-                    className={`absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 transition-colors duration-300 ${
+                    className={`absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 transition-colors duration-300 ${
                       fieldErrors.password ? "text-brand-danger" : "text-ink-70"
                     }`}
                   />
@@ -264,23 +258,21 @@ const Login = () => {
                     name="password"
                     value={formData.password}
                     onChange={handleChange}
-                    className={`w-full bg-paper border text-base ${
-                      fieldErrors.password
-                        ? "border-brand-danger/50 focus:ring-brand-danger"
-                        : "border-ink-12 focus:ring-orange-deep"
-                    } rounded-soft pl-11 pr-12 py-3 text-ink placeholder-ink-50 focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-300 hover:border-ink-12`}
+                    className={`field field-with-icon pr-12 ${
+                      fieldErrors.password ? "field-error" : ""
+                    }`}
                     placeholder="Enter your password"
                     required
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-ink-60 hover:text-ink-70 transition-colors duration-300 hover:scale-110"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-60 hover:text-ink-70 transition-colors duration-300"
                   >
                     {showPassword ? (
-                      <EyeOff className="w-5 h-5" />
+                      <EyeOff className="w-4 h-4" />
                     ) : (
-                      <Eye className="w-5 h-5" />
+                      <Eye className="w-4 h-4" />
                     )}
                   </button>
                 </div>
@@ -302,14 +294,14 @@ const Login = () => {
                   />
                   <label
                     htmlFor="remember"
-                    className="ml-2 text-sm text-ink-70 group-hover:text-ink-70 transition-colors duration-300"
+                    className="ml-2 text-xs text-ink-70 group-hover:text-ink-70 transition-colors duration-300"
                   >
                     Remember me
                   </label>
                 </div>
                 <Link
                   to="/forgot-password"
-                  className="text-sm text-orange-deep hover:text-orange-deep transition-all duration-300 hover:scale-105"
+                  className="text-xs text-orange-deep hover:text-orange-deep transition-colors duration-300"
                 >
                   Forgot password?
                 </Link>
@@ -319,11 +311,7 @@ const Login = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className={`btn btn-primary w-full ${
-                  loading
-                    ? "opacity-70 cursor-not-allowed hover:scale-100"
-                    : " hover:scale-105 active:scale-95"
-                }`}
+                className="btn btn-primary w-full"
               >
                 {loading ? (
                   <>

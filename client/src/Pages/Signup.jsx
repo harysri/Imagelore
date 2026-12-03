@@ -839,36 +839,32 @@ const Signup = () => {
   };
 
   return (
-    <div className="page flex min-h-[calc(100vh-72px)] items-center justify-center px-gutter py-8">
+    <div className="page flex min-h-[calc(100dvh-72px)] items-center justify-center px-gutter py-10">
       <div
-        className={`w-full max-w-md transition-all duration-700 transform ${
-          mounted ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
+        className={`auth-card auth-card-wide transition-all duration-700 ${
+          mounted ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
         }`}
       >
         {/* Logo and Title */}
-        <div className="mb-8">
+        <div className="mb-6">
           <span className="eyebrow">Create account</span>
-          <h1 className="mt-4 font-display text-[2.75rem] font-extrabold tracking-[-0.06em] leading-none text-ink">
+          <h1 className="mt-3 font-display text-2xl font-semibold tracking-[-0.04em] leading-none text-ink">
             ImageLore
           </h1>
-          <p className="mt-3 text-ink-70">
+          <p className="mt-2 text-sm text-ink-70">
             One account for the studio and the tutor.
           </p>
         </div>
 
         {/* Signup Form */}
-        <div
-          className={`bg-white rounded-panel p-7 md:p-8 border border-ink-12 shadow-card transition-all duration-700 delay-200 transform ${
-            mounted ? "scale-100" : "scale-95"
-          }`}
-        >
-          <h2 className="text-2xl font-bold text-ink mb-6 text-center ">
-            Sign Up
+        <div className="bg-white rounded-soft p-6 border border-ink-12 shadow-card">
+          <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-ink">
+            Sign up
           </h2>
 
           {/* Server Error Message */}
           {serverError && (
-            <div className="mb-6 p-4 bg-brand-danger/10 border border-brand-danger/30 rounded-soft animate-shake">
+            <div className="mt-4 p-3 bg-brand-danger/10 border border-brand-danger/30 rounded-soft animate-shake">
               <div className="flex items-center">
                 <AlertCircle className="w-5 h-5 text-brand-danger mr-2" />
                 <p className="text-brand-danger text-sm">{serverError}</p>
@@ -878,7 +874,7 @@ const Signup = () => {
 
           {/* Success Message */}
           {success && (
-            <div className="mb-6 p-4 bg-brand-live/10 border border-brand-live/30 rounded-soft ">
+            <div className="mt-4 p-3 bg-brand-live/10 border border-brand-live/30 rounded-soft">
               <div className="flex items-center">
                 <CheckCircle className="w-5 h-5 text-brand-live mr-2 " />
                 <p className="text-brand-live text-sm">{success}</p>
@@ -887,18 +883,18 @@ const Signup = () => {
           )}
 
           <form onSubmit={handleSubmit}>
-            <div className="space-y-5">
+            <div className="space-y-4 mt-5">
               {/* Full Name Field */}
-              <div className="transition-all duration-300 hover:transform hover:scale-[1.01]">
+              <div>
                 <label
                   htmlFor="fullName"
-                  className="block text-base font-medium text-ink-70 mb-2"
+                  className="block text-sm font-medium text-ink-70 mb-1.5"
                 >
                   Full Name
                 </label>
                 <div className="relative">
                   <User
-                    className={`absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 transition-colors duration-300 ${
+                    className={`absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 transition-colors duration-300 ${
                       fieldErrors.fullName ? "text-brand-danger" : "text-ink-70"
                     }`}
                   />
@@ -908,11 +904,9 @@ const Signup = () => {
                     name="fullName"
                     value={formData.fullName}
                     onChange={handleChange}
-                    className={`w-full bg-paper border text-base ${
-                      fieldErrors.fullName
-                        ? "border-brand-danger/50 focus:ring-brand-danger"
-                        : "border-ink-12 focus:ring-orange-deep"
-                    } rounded-soft pl-11 pr-4 py-3 text-ink placeholder-ink-50 focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-300 hover:border-ink-12`}
+                    className={`field field-with-icon ${
+                      fieldErrors.fullName ? "field-error" : ""
+                    }`}
                     placeholder="Enter your full name"
                     required
                   />
@@ -926,16 +920,16 @@ const Signup = () => {
               </div>
 
               {/* Email Field */}
-              <div className="transition-all duration-300 hover:transform hover:scale-[1.01]">
+              <div>
                 <label
                   htmlFor="email"
-                  className="block text-base font-medium text-ink-70 mb-2"
+                  className="block text-sm font-medium text-ink-70 mb-1.5"
                 >
                   Email Address
                 </label>
                 <div className="relative">
                   <Mail
-                    className={`absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 transition-colors duration-300 ${
+                    className={`absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 transition-colors duration-300 ${
                       fieldErrors.email ? "text-brand-danger" : "text-ink-70"
                     }`}
                   />
@@ -945,11 +939,9 @@ const Signup = () => {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className={`w-full bg-paper border text-base ${
-                      fieldErrors.email
-                        ? "border-brand-danger/50 focus:ring-brand-danger"
-                        : "border-ink-12 focus:ring-orange-deep"
-                    } rounded-soft pl-11 pr-4 py-3 text-ink placeholder-ink-50 focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-300 hover:border-ink-12`}
+                    className={`field field-with-icon ${
+                      fieldErrors.email ? "field-error" : ""
+                    }`}
                     placeholder="Enter your email"
                     required
                   />
@@ -963,16 +955,16 @@ const Signup = () => {
               </div>
 
               {/* Password Field */}
-              <div className="transition-all duration-300 hover:transform hover:scale-[1.01]">
+              <div>
                 <label
                   htmlFor="password"
-                  className="block text-base font-medium text-ink-70 mb-2"
+                  className="block text-sm font-medium text-ink-70 mb-1.5"
                 >
                   Password
                 </label>
                 <div className="relative">
                   <Lock
-                    className={`absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 transition-colors duration-300 ${
+                    className={`absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 transition-colors duration-300 ${
                       fieldErrors.password ? "text-brand-danger" : "text-ink-70"
                     }`}
                   />
@@ -982,23 +974,21 @@ const Signup = () => {
                     name="password"
                     value={formData.password}
                     onChange={handleChange}
-                    className={`w-full bg-paper border text-base ${
-                      fieldErrors.password
-                        ? "border-brand-danger/50 focus:ring-brand-danger"
-                        : "border-ink-12 focus:ring-orange-deep"
-                    } rounded-soft pl-11 pr-12 py-3 text-ink placeholder-ink-50 focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-300 hover:border-ink-12`}
+                    className={`field field-with-icon pr-12 ${
+                      fieldErrors.password ? "field-error" : ""
+                    }`}
                     placeholder="Create a password"
                     required
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-ink-60 hover:text-ink-70 transition-colors duration-300 hover:scale-110"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-60 hover:text-ink-70 transition-colors duration-300"
                   >
                     {showPassword ? (
-                      <EyeOff className="w-5 h-5" />
+                      <EyeOff className="w-4 h-4" />
                     ) : (
-                      <Eye className="w-5 h-5" />
+                      <Eye className="w-4 h-4" />
                     )}
                   </button>
                 </div>
@@ -1011,16 +1001,16 @@ const Signup = () => {
               </div>
 
               {/* Confirm Password Field */}
-              <div className="transition-all duration-300 hover:transform hover:scale-[1.01]">
+              <div>
                 <label
                   htmlFor="confirmPassword"
-                  className="block text-base font-medium text-ink-70 mb-2"
+                  className="block text-sm font-medium text-ink-70 mb-1.5"
                 >
                   Confirm Password
                 </label>
                 <div className="relative">
                   <Lock
-                    className={`absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 transition-colors duration-300 ${
+                    className={`absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 transition-colors duration-300 ${
                       fieldErrors.confirmPassword
                         ? "text-brand-danger"
                         : "text-ink-70"
@@ -1032,11 +1022,9 @@ const Signup = () => {
                     name="confirmPassword"
                     value={formData.confirmPassword}
                     onChange={handleChange}
-                    className={`w-full bg-paper border text-base ${
-                      fieldErrors.confirmPassword
-                        ? "border-brand-danger/50 focus:ring-brand-danger"
-                        : "border-ink-12 focus:ring-orange-deep"
-                    } rounded-soft pl-11 pr-12 py-3 text-ink placeholder-ink-50 focus:outline-none focus:ring-2 focus:border-transparent transition-all duration-300 hover:border-ink-12`}
+                    className={`field field-with-icon pr-12 ${
+                      fieldErrors.confirmPassword ? "field-error" : ""
+                    }`}
                     placeholder="Confirm your password"
                     required
                   />
@@ -1046,9 +1034,9 @@ const Signup = () => {
                     className="absolute right-3 top-1/2 transform -translate-y-1/2 text-ink-60 hover:text-ink-70 transition-colors duration-300 hover:scale-110"
                   >
                     {showConfirmPassword ? (
-                      <EyeOff className="w-5 h-5" />
+                      <EyeOff className="w-4 h-4" />
                     ) : (
-                      <Eye className="w-5 h-5" />
+                      <Eye className="w-4 h-4" />
                     )}
                   </button>
                 </div>
@@ -1093,11 +1081,7 @@ const Signup = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className={`btn btn-primary w-full ${
-                  loading
-                    ? "opacity-70 cursor-not-allowed hover:scale-100"
-                    : " hover:scale-105 active:scale-95"
-                }`}
+                className="btn btn-primary w-full"
               >
                 {loading ? (
                   <>
@@ -1112,7 +1096,7 @@ const Signup = () => {
           </form>
 
           {/* Login Link */}
-          <div className="mt-6 text-center transition-all duration-300">
+          <div className="mt-5 text-center">
             <p className="text-ink-70">
               Already have an account?{" "}
               <Link
@@ -1127,7 +1111,7 @@ const Signup = () => {
 
         {/* Password Requirements */}
         <div
-          className={`mt-6 bg-paper rounded-soft p-4 border border-ink-12 transition-all duration-700 delay-300 ${
+          className={`mt-4 bg-paper rounded-soft p-3 border border-ink-12 transition-all duration-700 delay-300 ${
             mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
           }`}
         >
@@ -1141,8 +1125,8 @@ const Signup = () => {
               {Object.values(passwordStrength).filter(Boolean).length}/4 met
             </span>
           </div>
-          <ul className="space-y-2">
-            <li className="flex items-center text-sm transition-all duration-300 hover:transform hover:translate-x-1">
+          <ul className="grid grid-cols-2 gap-x-3 gap-y-1.5">
+            <li className="flex items-center text-xs">
               {passwordStrength.length ? (
                 <Check className="w-4 h-4 text-brand-live mr-2 animate-check-bounce" />
               ) : (
@@ -1156,7 +1140,7 @@ const Signup = () => {
                 At least 8 characters
               </span>
             </li>
-            <li className="flex items-center text-sm transition-all duration-300 hover:transform hover:translate-x-1">
+            <li className="flex items-center text-xs">
               {passwordStrength.uppercase ? (
                 <Check className="w-4 h-4 text-brand-live mr-2 animate-check-bounce" />
               ) : (
@@ -1170,7 +1154,7 @@ const Signup = () => {
                 One uppercase letter (A-Z)
               </span>
             </li>
-            <li className="flex items-center text-sm transition-all duration-300 hover:transform hover:translate-x-1">
+            <li className="flex items-center text-xs">
               {passwordStrength.lowercase ? (
                 <Check className="w-4 h-4 text-brand-live mr-2 animate-check-bounce" />
               ) : (
@@ -1184,7 +1168,7 @@ const Signup = () => {
                 One lowercase letter (a-z)
               </span>
             </li>
-            <li className="flex items-center text-sm transition-all duration-300 hover:transform hover:translate-x-1">
+            <li className="flex items-center text-xs">
               {passwordStrength.number ? (
                 <Check className="w-4 h-4 text-brand-live mr-2 animate-check-bounce" />
               ) : (
