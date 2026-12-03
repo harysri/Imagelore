@@ -106,7 +106,7 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-6">
             <Link to="/" className={navLink}>
               Home
             </Link>
@@ -190,7 +190,7 @@ const Navbar = () => {
           {/* Mobile trigger */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 -mr-2 text-ink"
+            className="lg:hidden p-2 -mr-2 text-ink"
             aria-label={isOpen ? "Close menu" : "Open menu"}
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -199,8 +199,10 @@ const Navbar = () => {
 
         {/* Mobile drawer */}
         <div
-          className={`md:hidden overflow-hidden transition-all duration-300 ease-out ${
-            isOpen ? "max-h-[560px] opacity-100" : "max-h-0 opacity-0"
+          className={`lg:hidden overflow-hidden transition-all duration-300 ease-out ${
+            isOpen
+              ? "max-h-[calc(100dvh-88px)] opacity-100 overflow-y-auto"
+              : "max-h-0 opacity-0"
           }`}
         >
           <div className="pb-6 pt-2 space-y-1 border-t border-ink-08">

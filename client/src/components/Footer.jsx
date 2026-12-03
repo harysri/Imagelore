@@ -6,12 +6,12 @@ import { Github, BookOpen, ArrowUpRight } from "lucide-react";
 const Footer = () => {
   return (
     <footer className="bg-paper-footer border-t border-ink-12">
-      <div className="shell py-16">
+      <div className="shell py-12 md:py-14">
         <div className="grid md:grid-cols-12 gap-10 md:gap-8">
           {/* Brand */}
           <div className="md:col-span-5">
             <Link to="/" className="inline-flex items-baseline gap-2">
-              <span className="font-display text-3xl font-extrabold tracking-[-0.05em] text-ink">
+              <span className="font-display text-2xl font-extrabold tracking-[-0.05em] text-ink">
                 ImageLore
               </span>
             </Link>
@@ -101,7 +101,7 @@ const Footer = () => {
         </div>
 
         {/* Bottom line */}
-        <div className="mt-14 pt-6 border-t border-ink-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="mt-10 pt-6 border-t border-ink-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-50">
             © {new Date().getFullYear()} ImageLore
           </p>
