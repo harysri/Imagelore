@@ -1119,7 +1119,7 @@ const Imagecreation = () => {
                 <textarea
                   value={textPrompt}
                   onChange={(e) => setTextPrompt(e.target.value)}
-                  placeholder="E.g., A futuristic city at sunset with flying cars and neon lights..."
+                  placeholder="Type your Vision..."
                   className="w-full bg-paper border border-ink-12 rounded-soft px-4 py-3 text-ink placeholder-ink-50 focus:outline-none focus:ring-2 focus:ring-orange-deep focus:border-transparent transition-all min-h-[88px] resize-none text-base leading-relaxed"
                   rows="3"
                 />
@@ -1195,14 +1195,14 @@ const Imagecreation = () => {
                       </button>
                     </div>
                   </div>
-                  <div className="relative mx-auto w-fit max-w-full animate-fade-in">
+                  <div className="animate-fade-in">
                     <img
                       src={generatedImage}
                       alt="Generated"
-                      className="block max-h-[420px] w-auto max-w-full rounded-soft shadow-card"
+                      className="mx-auto block max-h-[420px] w-auto max-w-full rounded-soft shadow-card"
                     />
-                    <div className="absolute bottom-4 left-4 right-4 bg-ink/10 rounded-soft p-3">
-                      <p className="text-ink-70 text-sm italic">
+                    <div className="mx-auto mt-4 w-full max-w-xl rounded-soft border border-ink-12 bg-paper px-4 py-2.5">
+                      <p className="break-words text-center text-sm italic text-ink-70">
                         "{textPrompt}"
                       </p>
                     </div>
