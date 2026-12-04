@@ -18,15 +18,42 @@ ImageLore is a full-stack web application that harnesses the power of multiple A
 
 ---
 
+
+
+
+
 ## Demo
 
 ### Overview
+https://github.com/user-attachments/assets/cca1673c-a039-41b5-9358-540480af3f89
+
 
 ### Text to Image
 
+
+https://github.com/user-attachments/assets/ff7f205d-6291-4b56-abaf-23bd09e0a24b
+
+
+
 ### Image to Text
 
+
+
+https://github.com/user-attachments/assets/7baf9754-1cfc-4a50-82ab-c6c0cc074fc9
+
+
+
 ### Image to Voice
+
+
+https://github.com/user-attachments/assets/49e2537a-41d0-44d0-8c7a-992208ebdaaa
+
+
+
+
+
+
+
 
 ---
 
