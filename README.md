@@ -9,18 +9,30 @@
   <a href="https://expressjs.com/"><img src="https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white" alt="Express" /></a>
   <a href="https://www.mongodb.com/"><img src="https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white" alt="MongoDB" /></a>
   <a href="https://deepmind.google/technologies/gemini/"><img src="https://img.shields.io/badge/Gemini-AI-8E44AD?logo=google&logoColor=white" alt="Gemini" /></a>
-  <a href="https://huggingface.co/"><img src="https://img.shields.io/badge/Hugging_Face-SDXL-FFD21E?logo=huggingface&logoColor=black" alt="Hugging Face" /></a>
+  <a href="https://developers.cloudflare.com/workers-ai/models/flux-2-klein-4b/"><img src="https://img.shields.io/badge/Cloudflare_Workers_AI-FLUX.2_Klein-F38020?logo=cloudflare&logoColor=white" alt="Cloudflare Workers AI" /></a>
 </div>
 
 > AI-powered image generation, analysis, and voice narration platform
 
-ImageLore is a full-stack web application that harnesses the power of multiple AI models to create, describe, and narrate images. Generate stunning visuals from text prompts, analyze uploaded images with detailed descriptions, listen to voice narrations of your images, and chat with an AI academic assistant — all in one place.
+ImageLore is a full-stack web application that harnesses the power of multiple AI models to create, describe, and narrate images. Generate stunning visuals from text prompts, analyze uploaded images with detailed descriptions, listen to voice narrations of your images, and chat with an AI academic assistant all in one place.
+
+---
+
+## Demo
+
+### Overview
+
+### Text to Image
+
+### Image to Text
+
+### Image to Voice
 
 ---
 
 ## Features
 
-- **Text-to-Image Generation** — Turn your words into visuals using Stable Diffusion XL via Hugging Face
+- **Text-to-Image Generation** — Turn your words into visuals using FLUX.2 Klein via Cloudflare Workers AI
 - **Image-to-Description** — Upload any image and receive a detailed AI-powered description via Google Gemini 2.5 Flash
 - **Image-to-Voice** — Generate natural-sounding voice narrations of your images using Kokoro TTS
 - **Askademia** — AI academic assistant powered by Gemini for help with Math, Science, History, and more
@@ -33,15 +45,15 @@ ImageLore is a full-stack web application that harnesses the power of multiple A
 
 ## Tech Stack
 
-| Layer           | Technology                                                              |
-| --------------- | ----------------------------------------------------------------------- |
-| **Frontend**    | React 19, Vite 5, Tailwind CSS 3, Framer Motion, React Router 7         |
-| **Backend**     | Node.js, Express 5, Mongoose, JWT (jsonwebtoken), Bcrypt                |
-| **Database**    | MongoDB                                                                 |
-| **AI APIs**     | Google Gemini 2.5 Flash, Hugging Face (Stable Diffusion XL), Kokoro TTS |
-| **Auth**        | JWT-based authentication with OTP email verification                    |
-| **Email**       | Nodemailer (Gmail SMTP)                                                 |
-| **File Upload** | Multer (memory & disk storage)                                          |
+| Layer           | Technology                                                      |
+| --------------- | --------------------------------------------------------------- |
+| **Frontend**    | React 19, Vite 5, Tailwind CSS 3, Framer Motion, React Router 7 |
+| **Backend**     | Node.js, Express 5, Mongoose, JWT (jsonwebtoken), Bcrypt        |
+| **Database**    | MongoDB                                                         |
+| **AI APIs**     | Cloudflare Workers AI (FLUX.2 Klein), Google Gemini, Kokoro TTS |
+| **Auth**        | JWT-based authentication with OTP email verification            |
+| **Email**       | Nodemailer (Gmail SMTP)                                         |
+| **File Upload** | Multer (memory & disk storage)                                  |
 
 ---
 
@@ -62,7 +74,8 @@ ImageLore is a full-stack web application that harnesses the power of multiple A
                     │  ┌────────────┐  ┌────────────┐ │
                     │  │  MongoDB   │  │  AI APIs   │ │
                     │  │  (Mongoose)│  │  Gemini    │ │
-                    │  │            │  │  HF/SDXL   │ │
+                    │  │            │  │  Cloudflare│ │
+                    │  │            │  │  FLUX.2    │ │
                     │  │            │  │  Kokoro TTS│ │
                     │  └────────────┘  └────────────┘ │
                     └──────────────────────────────────┘
@@ -133,7 +146,7 @@ ImageLore is a full-stack web application that harnesses the power of multiple A
 - **MongoDB** instance (local or Atlas)
 - **API keys** for:
   - [Google Gemini API](https://aistudio.google.com/)
-  - [Hugging Face](https://huggingface.co/settings/tokens) (for Stable Diffusion)
+  - [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/models/flux-2-klein-4b/) (account ID and API token)
   - Gmail App Password (for email sending)
 
 ### Installation
@@ -160,7 +173,8 @@ ImageLore is a full-stack web application that harnesses the power of multiple A
    PORT=5000
    MONGODB_URI=your_mongodb_connection_string
    JWT_SECRET=your_jwt_secret_key
-   HF_API_KEY=your_huggingface_api_key
+   CLOUDFLARE_ACCOUNT_ID=your_cloudflare_account_id
+   CLOUDFLARE_API_TOKEN=your_cloudflare_api_token
    GEMINI_API_KEY=your_google_gemini_api_key
    EMAIL_USER=your_email@gmail.com
    EMAIL_APP_PASSWORD=your_gmail_app_password
@@ -197,15 +211,17 @@ ImageLore is a full-stack web application that harnesses the power of multiple A
 
 ## Environment Variables
 
-| Variable             | Description                             | Required |
-| -------------------- | --------------------------------------- | -------- |
-| `PORT`               | Server port (default: 5000)             | No       |
-| `MONGODB_URI`        | MongoDB connection string               | Yes      |
-| `JWT_SECRET`         | Secret key for signing JWT tokens       | Yes      |
-| `HF_API_KEY`         | Hugging Face API key (image generation) | Yes      |
-| `GEMINI_API_KEY`     | Google Gemini API key                   | Yes      |
-| `EMAIL_USER`         | Gmail address for sending emails        | Yes      |
-| `EMAIL_APP_PASSWORD` | Gmail App Password (not regular pwd)    | Yes      |
+| Variable                 | Description                                             | Required |
+| ------------------------ | ------------------------------------------------------- | -------- |
+| `PORT`                   | Server port (default: 5000)                             | No       |
+| `MONGODB_URI`            | MongoDB connection string                               | Yes      |
+| `JWT_SECRET`             | Secret key for signing JWT tokens                       | Yes      |
+| `CLOUDFLARE_ACCOUNT_ID`  | Cloudflare account ID for image generation              | Yes      |
+| `CLOUDFLARE_API_TOKEN`   | Cloudflare API token for image generation               | Yes      |
+| `CLOUDFLARE_IMAGE_MODEL` | Cloudflare image model ID (defaults to FLUX.2 klein 4B) | No       |
+| `GEMINI_API_KEY`         | Google Gemini API key                                   | Yes      |
+| `EMAIL_USER`             | Gmail address for sending emails                        | Yes      |
+| `EMAIL_APP_PASSWORD`     | Gmail App Password (not regular pwd)                    | Yes      |
 
 ---
 
@@ -281,42 +297,6 @@ ImageLore is a full-stack web application that harnesses the power of multiple A
 
 ---
 
-## Build for Production
-
-### Client
-
-```bash
-cd client
-npm run build
-```
-
-The production build will be output to `client/dist/`.
-
-### Server
-
-For production deployment, ensure:
-
-- `NODE_ENV=production`
-- Use a process manager like PM2
-- Set up proper CORS origins in `server/index.js`
-- Use environment variables for all sensitive data
-
----
-
-## Testing
-
-```bash
-# Server
-cd server
-npm test
-
-# Client
-cd client
-npm run lint
-```
-
----
-
 ## Roadmap
 
 - [ ] Multi-model image generation (DALL-E, Midjourney alternatives)
@@ -324,23 +304,6 @@ npm run lint
 - [ ] Batch image generation
 - [ ] Image history and versioning
 - [ ] Share images with public links
-- [ ] Social login (Google, GitHub)
-- [ ] Admin dashboard
-- [ ] Rate limiting and usage tiers
-
----
-
-## Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-Please ensure your code follows the existing style and passes linting.
 
 ---
 
@@ -362,7 +325,7 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 ## Acknowledgements
 
 - [Google Gemini API](https://ai.google.dev/) for image analysis and chat
-- [Hugging Face](https://huggingface.co/) for Stable Diffusion inference
+- [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/models/flux-2-klein-4b/) for FLUX.2 Klein image generation
 - [Kokoro TTS](https://github.com/remsky/Kokoro-FastAPI) for text-to-speech
 - [MongoDB](https://www.mongodb.com/) for database
 - [React](https://react.dev/), [Vite](https://vite.dev/), [Tailwind CSS](https://tailwindcss.com/) for the frontend
