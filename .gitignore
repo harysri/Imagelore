@@ -126,3 +126,4 @@ kokoro_chunk_*
 client/public/vite.svg
 client/src/assets/react.svg
 screenshots
+design.md

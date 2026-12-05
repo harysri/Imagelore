@@ -38,7 +38,7 @@ router.post("/login", async (req, res) => {
         createdAt: user.createdAt,
       },
       process.env.JWT_SECRET,
-      { expiresIn: "1h" }
+      { expiresIn: "1h" },
     );
 
     res.json({
@@ -94,201 +94,226 @@ router.post("/signup", async (req, res) => {
       const welcomeEmailOptions = {
         from: `"ImageLore" <${process.env.EMAIL_USER}>`,
         to: email,
-        subject: "Welcome to ImageLore! 🎨",
+        subject: "Welcome to ImageLore",
         html: `
-          <!DOCTYPE html>
-          <html>
-          <head>
-            <style>
-              body {
-                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-                background-color: #0f172a;
-                margin: 0;
-                padding: 0;
-              }
-              .email-container {
-                max-width: 600px;
-                margin: 40px auto;
-                background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
-                border-radius: 20px;
-                overflow: hidden;
-                box-shadow: 0 20px 60px rgba(139, 92, 246, 0.3);
-              }
-              .header {
-                background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
-                padding: 40px 30px;
-                text-align: center;
-              }
-              .logo {
-                font-size: 42px;
-                margin-bottom: 10px;
-              }
-              .header h1 {
-                color: white;
-                margin: 0;
-                font-size: 32px;
-                font-weight: 800;
-              }
-              .content {
-                padding: 40px 30px;
-                color: #e2e8f0;
-              }
-              .welcome-text {
-                font-size: 24px;
-                color: #c084fc;
-                margin-bottom: 20px;
-                font-weight: 600;
-              }
-              .feature-box {
-                background: rgba(139, 92, 246, 0.1);
-                border: 1px solid rgba(139, 92, 246, 0.3);
-                border-radius: 12px;
-                padding: 20px;
-                margin: 20px 0;
-              }
-              .feature-item {
-                display: flex;
-                align-items: start;
-                margin: 15px 0;
-              }
-              .feature-icon {
-                font-size: 24px;
-                margin-right: 15px;
-                min-width: 30px;
-              }
-              .feature-text {
-                flex: 1;
-              }
-              .feature-title {
-                color: #a78bfa;
-                font-weight: 600;
-                margin-bottom: 5px;
-              }
-              .feature-desc {
-                color: #cbd5e1;
-                font-size: 14px;
-                line-height: 1.5;
-              }
-              .footer {
-                background: rgba(15, 23, 42, 0.5);
-                padding: 30px;
-                text-align: center;
-                color: #94a3b8;
-                font-size: 14px;
-                border-top: 1px solid rgba(139, 92, 246, 0.2);
-              }
-              .social-links {
-                margin: 20px 0;
-              }
-              .social-links a {
-                display: inline-block;
-                margin: 0 10px;
-                color: #a78bfa;
-                text-decoration: none;
-              }
-              .divider {
-                height: 1px;
-                background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.5), transparent);
-                margin: 30px 0;
-              }
-            </style>
-          </head>
-          <body>
-            <div class="email-container">
-              <!-- Header -->
-              <div class="header">
-                <div class="logo">✨</div>
-                <h1>ImageLore</h1>
-              </div>
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8">
+      <meta name="x-apple-disable-message-reformatting">
+      <meta name="color-scheme" content="light">
+      <meta name="supported-color-schemes" content="light">
+      <style>
+        :root {
+          color-scheme: light;
+        }
+        body {
+          font-family: 'Instrument Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          background-color: #ffffff;
+          margin: 0;
+          padding: 0;
+          color: #231f20;
+        }
+        .email-container {
+          max-width: 600px;
+          margin: 40px auto;
+          background: #ffffff;
+          border: 1px solid #231f2014;
+          border-radius: 28px;
+          overflow: hidden;
+          box-shadow: 0 16px 40px #231f2014;
+        }
 
-              <!-- Content -->
-              <div class="content">
-                <p class="welcome-text">Welcome, ${fullName}! 🎉</p>
-                
-                <p style="font-size: 16px; line-height: 1.6; margin-bottom: 25px;">
-                  We're thrilled to have you join the <strong style="color: #c084fc;">ImageLore</strong> community! 
-                  You now have access to powerful AI tools that will transform your creative workflow.
-                </p>
+        /* Header */
+        .header {
+          background: #ffffff;
+          padding: 40px 32px 24px;
+        }
+        .eyebrow {
+          font-family: 'IBM Plex Mono', 'Courier New', monospace;
+          font-size: 11px;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          color: #231f2099;
+          margin: 0 0 14px;
+        }
+        .wordmark {
+          font-family: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+          font-size: 34px;
+          font-weight: 800;
+          letter-spacing: -0.02em;
+          line-height: 1.1;
+          color: #231f20;
+          margin: 0;
+        }
+        .wordmark .accent {
+          color: #ff6b00;
+        }
 
-                <div class="divider"></div>
+        /* Content */
+        .content {
+          padding: 8px 32px 40px;
+        }
+        .welcome-text {
+          font-family: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+          font-size: 28px;
+          line-height: 1.2;
+          letter-spacing: -0.01em;
+          color: #231f20;
+          margin: 0 0 16px;
+        }
+        .lead {
+          font-size: 16px;
+          line-height: 1.6;
+          color: #231f20b3;
+          margin: 0 0 8px;
+        }
+        .lead strong {
+          color: #231f20;
+        }
+        .hairline {
+          height: 1px;
+          background: #231f2014;
+          margin: 28px 0;
+        }
 
-                <!-- Features Section -->
-                <h2 style="color: #e2e8f0; font-size: 20px; margin-bottom: 20px;">🚀 What You Can Do:</h2>
-                
-                <div class="feature-box">
-                  <div class="feature-item">
-                    <div class="feature-icon">🎨</div>
-                    <div class="feature-text">
-                      <div class="feature-title">Text-to-Image Generation</div>
-                      <div class="feature-desc">Transform your words into stunning visuals with AI-powered image generation.</div>
-                    </div>
-                  </div>
+        /* Features */
+        .section-eyebrow {
+          font-family: 'IBM Plex Mono', 'Courier New', monospace;
+          font-size: 11px;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          color: #231f2099;
+          margin: 0 0 16px;
+        }
+        .feature-item {
+          margin: 0 0 18px;
+        }
+        .feature-title {
+          color: #231f20;
+          font-weight: 600;
+          font-size: 15px;
+          margin-bottom: 3px;
+        }
+        .feature-desc {
+          color: #231f20b3;
+          font-size: 14px;
+          line-height: 1.5;
+          margin: 0;
+        }
 
-                  <div class="feature-item">
-                    <div class="feature-icon">📸</div>
-                    <div class="feature-text">
-                      <div class="feature-title">Image-to-Description</div>
-                      <div class="feature-desc">Upload any image and get detailed descriptions instantly.</div>
-                    </div>
-                  </div>
+        /* Tips panel */
+        .tips-panel {
+          background: #f7f7f7;
+          border-radius: 14px;
+          padding: 20px 22px;
+          margin: 24px 0 0;
+        }
+        .tips-title {
+          color: #231f20;
+          font-size: 15px;
+          font-weight: 600;
+          margin: 0 0 10px;
+        }
+        .tips-list {
+          margin: 0;
+          padding-left: 18px;
+          color: #231f20b3;
+          font-size: 14px;
+          line-height: 1.8;
+        }
 
-                  <div class="feature-item">
-                    <div class="feature-icon">🎓</div>
-                    <div class="feature-text">
-                      <div class="feature-title">Askademia</div>
-                      <div class="feature-desc">Your AI-powered academic companion for Math, Science, and History.</div>
-                    </div>
-                  </div>
+        /* Footer */
+        .footer {
+          background: #fafafa;
+          border-top: 1px solid #231f2014;
+          padding: 24px 32px;
+          text-align: center;
+        }
+        .footer-meta {
+          font-family: 'IBM Plex Mono', 'Courier New', monospace;
+          font-size: 11px;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: #231f2080;
+          margin: 0;
+        }
 
-                  <div class="feature-item">
-                    <div class="feature-icon">⚡</div>
-                    <div class="feature-text">
-                      <div class="feature-title">Lightning Fast</div>
-                      <div class="feature-desc">Get results in seconds with our optimized AI infrastructure.</div>
-                    </div>
-                  </div>
-                </div>
+        @media (max-width: 640px) {
+          .email-container { margin: 0; border-radius: 0; border: none; box-shadow: none; }
+          .header, .content, .footer { padding-left: 20px; padding-right: 20px; }
+        }
+      </style>
+    </head>
+    <body>
+      <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+          <p class="eyebrow">Your creative AI studio</p>
+          <h1 class="wordmark">ImageLore<span class="accent">.</span></h1>
+        </div>
 
-                <!-- Getting Started Tips -->
-                <h3 style="color: #e2e8f0; font-size: 18px; margin-bottom: 15px;">💡 Quick Start Tips:</h3>
-                <ul style="color: #cbd5e1; line-height: 1.8; padding-left: 20px;">
-                  <li>Start by generating your first image with a creative prompt</li>
-                  <li>Explore Askademia to get instant answers to your academic questions</li>
-                  <li>Upload images to get detailed AI-powered descriptions</li>
-                  <li>Check your profile to customize your experience</li>
-                </ul>
+        <!-- Content -->
+        <div class="content">
+          <p class="welcome-text">Welcome, ${fullName}.</p>
 
-                <div style="background: rgba(236, 72, 153, 0.1); border-left: 4px solid #ec4899; padding: 15px; margin: 25px 0; border-radius: 8px;">
-                  <p style="margin: 0; color: #fecdd3; font-size: 14px;">
-                    <strong>💎 Pro Tip:</strong> Save your favorite generations and build your personal creative portfolio!
-                  </p>
-                </div>
-              </div>
+          <p class="lead">
+            We're glad to have you in the <strong>ImageLore</strong> community.
+            You now have access to a set of AI tools built to move your creative
+            and academic work forward.
+          </p>
 
-              <!-- Footer -->
-              <div class="footer">
-                <p style="margin: 10px 0;">
-                  Need help? We're here for you!
-                </p>
-                <p style="margin: 10px 0;">
-                  <a href="mailto:support@imagelore.com" style="color: #a78bfa; text-decoration: none;">
-                    support@imagelore.com
-                  </a>
-                </p>
-                
-                <div class="divider" style="margin: 20px 0;"></div>
-                
-                <p style="margin: 10px 0; font-size: 12px;">
-                  © 2024 ImageLore. All rights reserved.
-                </p>
-                <p style="margin: 10px 0; font-size: 12px; color: #64748b;">
-                  You're receiving this email because you created an account at ImageLore.
-                </p>
-              </div>
-            </div>
-          </body>
-          </html>
-        `,
+          <div class="hairline"></div>
+
+          <!-- Features -->
+          <p class="section-eyebrow">What you can do</p>
+
+          <div class="feature-item">
+            <div class="feature-title">Text-to-Image Generation</div>
+            <p class="feature-desc">Turn a written prompt into a finished visual, ready to use.</p>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-title">Image-to-Description</div>
+            <p class="feature-desc">Upload an image and receive a clear, detailed description.</p>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-title">Image-to-Voice</div>
+            <p class="feature-desc">Generate natural-sounding voice narrations of your images using Kokoro TTS.</p>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-title">Askademia</div>
+            <p class="feature-desc">Your AI study companion for Math, Science, and History.</p>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-title">Fast by Default</div>
+            <p class="feature-desc">Results in seconds on infrastructure tuned for speed.</p>
+          </div>
+
+          <!-- Quick start -->
+          <div class="tips-panel">
+            <p class="tips-title">Quick start</p>
+            <ul class="tips-list">
+              <li>Generate your first image from a short creative prompt</li>
+              <li>Ask Askademia a question from your coursework</li>
+              <li>Upload an image to get an AI-written description</li>
+              <li>Turn an image into a natural voice narration</li>
+              <li>Open your profile to tailor the experience</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+          <p class="footer-meta">© ${new Date().getFullYear()} ImageLore — You're receiving this because you created an account.</p>
+        </div>
+      </div>
+    </body>
+    </html>
+  `,
       };
 
       await transporter.sendMail(welcomeEmailOptions);
@@ -307,7 +332,7 @@ router.post("/signup", async (req, res) => {
         createdAt: newPerson.createdAt,
       },
       process.env.JWT_SECRET,
-      { expiresIn: "1h" }
+      { expiresIn: "1h" },
     );
 
     res.status(201).json({
@@ -376,237 +401,220 @@ router.post("/send-otp", async (req, res) => {
     // Email content
 
     const mailOptions = {
-      from: `"ImageLore Security" <${process.env.EMAIL_USER}>`, // Updated sender name for professionalism
+      from: `"ImageLore" <${process.env.EMAIL_USER}>`,
       to: email,
-      subject: "Your Verification Code - ImageLore",
+      subject: "Your verification code — ImageLore",
       html: `<!DOCTYPE html>
-       <html>
-   <head>
-         <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #0f172a;
-      margin: 0;
-      padding: 0;
-    }
-    .email-container {
-      max-width: 600px;
-      margin: 40px auto;
-      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 20px 60px rgba(139, 92, 246, 0.3);
-    }
-    .header {
-      background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
-      padding: 40px 30px;
-      text-align: center;
-    }
-    .logo {
-      font-size: 42px;
-      margin-bottom: 10px;
-    }
-    .header h1 {
-      color: white;
-      margin: 0;
-      font-size: 32px;
-      font-weight: 800;
-    }
-    .content {
-      padding: 40px 30px;
-      color: #e2e8f0;
-    }
-    .icon-circle {
-      width: 80px;
-      height: 80px;
-      background: rgba(139, 92, 246, 0.2);
-      border: 3px solid rgba(139, 92, 246, 0.4);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 40px;
-      margin: 0 auto 30px;
-    }
-    .title-text {
-      font-size: 24px;
-      color: #c084fc;
-      margin-bottom: 20px;
-      font-weight: 600;
-      text-align: center;
-    }
-    .description {
-      font-size: 16px;
-      line-height: 1.6;
-      color: #cbd5e1;
-      text-align: center;
-      margin-bottom: 30px;
-    }
+  <html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="x-apple-disable-message-reformatting">
+    <meta name="color-scheme" content="light">
+    <meta name="supported-color-schemes" content="light">
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      body {
+        font-family: 'Instrument Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #ffffff;
+        margin: 0;
+        padding: 0;
+        color: #231f20;
+      }
+      .email-container {
+        max-width: 600px;
+        margin: 40px auto;
+        background: #ffffff;
+        border: 1px solid #231f2014;
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 16px 40px #231f2014;
+      }
 
-    /* --- NEW VOUCHER STYLES START --- */
-    .voucher-container {
-      /* The outer metallic/card edge looks */
-      background: linear-gradient(135deg, #581c87 0%, #9d174d 100%);
-      padding: 8px; /* This padding creates the outer border thickness */
-      border-radius: 16px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-      margin: 30px 0;
-      position: relative;
-      border: 2px solid #c084fc; /* A bright rim to make it pop */
-    }
+      /* Header */
+      .header {
+        background: #ffffff;
+        padding: 40px 32px 24px;
+      }
+      .eyebrow {
+        font-family: 'IBM Plex Mono', 'Courier New', monospace;
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #231f2099;
+        margin: 0 0 14px;
+      }
+      .wordmark {
+        font-family: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        color: #231f20;
+        margin: 0;
+      }
+      .wordmark .dot {
+        color: #ff6b00;
+      }
 
-    .voucher-scratch-pad {
-      /* The inner "revealed" area */
-      background: linear-gradient(to bottom, #f1f5f9 0%, #cbd5e1 100%); /* Silver/paper texture look */
-      border-radius: 10px;
-      padding: 25px;
-      text-align: center;
-      /* Inner shadow makes it look recessed/scratched out */
-      box-shadow: inset 0 4px 8px rgba(0,0,0,0.15);
-      /* A dashed border to simulate perforation or rough edges */
-      border: 2px dashed #94a3b8;
-    }
+      .content {
+        padding: 8px 32px 40px;
+      }
 
-    .otp-label {
-      /* Changed color to be dark against the light scratch pad */
-      color: #64748b;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
+      .title-text {
+        font-family: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+        font-size: 28px;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+        color: #231f20;
+        margin: 0 0 14px;
+      }
+      .description {
+        font-size: 16px;
+        line-height: 1.6;
+        color: #231f20b3;
+        margin: 0 0 8px;
+      }
+      .description strong {
+        color: #231f20;
+      }
 
-    .otp-code {
-      /* Changed font to look like a stamped/printed number */
-      font-family: 'Arial Black', 'Impact', 'Arial Bold', sans-serif;
-      font-size: 46px;
-      font-weight: 900;
-      /* Changed color to look like dark ink */
-      color: #1e293b;
-      /* Reduced letter spacing so it looks more like a stamped code */
-      letter-spacing: 6px;
-      /* A slight light shadow to make the "ink" look raised on the paper */
-      text-shadow: 0 1px 2px rgba(255,255,255, 0.8);
-    }
-    /* --- NEW VOUCHER STYLES END --- */
+      /* Voucher / scratch pad */
+      .voucher-container {
+        background: #f2f2f0;
+        padding: 8px;
+        border-radius: 20px;
+        border: 1px solid #231f2014;
+        margin: 28px 0;
+      }
+      .voucher-scratch-pad {
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 28px;
+        text-align: center;
+        box-shadow: inset 0 2px 6px #231f2014;
+        border: 2px dashed #231f2040;
+      }
+      .otp-label {
+        font-family: 'IBM Plex Mono', 'Courier New', monospace;
+        color: #231f2099;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      .otp-code {
+        font-family: 'IBM Plex Mono', 'Courier New', monospace;
+        font-size: 42px;
+        font-weight: 700;
+        color: #231f20;
+        letter-spacing: 8px;
+      }
 
+      /* Expiry note */
+      .expiry-note {
+        background: #c8471c14;
+        border-left: 4px solid #c8471c;
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin: 0 0 24px;
+      }
+      .expiry-note p {
+        margin: 0;
+        color: #231f20b3;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .expiry-note strong {
+        color: #c8471c;
+        font-weight: 700;
+      }
 
-    .expiry-note {
-      background: rgba(239, 68, 68, 0.15);
-      border-left: 4px solid #ef4444;
-      border-radius: 8px;
-      padding: 15px 20px;
-      margin: 25px 0;
-      text-align: center;
-    }
-    .expiry-note p {
-      margin: 0;
-      color: #fecdd3;
-      font-size: 14px;
-    }
-    .expiry-note strong {
-      color: #fca5a5;
-      font-weight: 700;
-    }
-    .security-notice {
-      background: rgba(139, 92, 246, 0.1);
-      border: 1px solid rgba(139, 92, 246, 0.3);
-      border-radius: 12px;
-      padding: 20px;
-      margin: 25px 0;
-    }
-    .security-notice p {
-      margin: 0;
-      color: #e0e7ff;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-    .divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.5), transparent);
-      margin: 30px 0;
-    }
-    .footer {
-      background: rgba(15, 23, 42, 0.5);
-      padding: 30px;
-      text-align: center;
-      color: #94a3b8;
-      font-size: 14px;
-      border-top: 1px solid rgba(139, 92, 246, 0.2);
-    }
-    .footer p {
-      margin: 10px 0;
-    }
-    .footer a {
-      color: #a78bfa;
-      text-decoration: none;
-    }
-  </style>
-</head>
-<body>
-  <div class="email-container">
-    <div class="header">
-      <div class="logo">✨</div>
-      <h1>ImageLore</h1>
-    </div>
+      /* Security notice */
+      .security-notice {
+        background: #f7f7f7;
+        border-radius: 14px;
+        padding: 18px 20px;
+        margin: 0;
+      }
+      .security-notice p {
+        margin: 0;
+        color: #231f20b3;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .security-notice strong {
+        color: #231f20;
+      }
 
-    <div class="content">
-      <div class="icon-circle">🔑</div>
-      
-      <p class="title-text">Password Reset Request</p>
-      
-      <p class="description">
-        Hello <strong style="color: #c084fc;">${user.fullName}</strong>,<br><br>
-        We received a request to reset your ImageLore account password. 
-        We've scratched off the code for you below:
-      </p>
+      /* Footer */
+      .footer {
+        background: #fafafa;
+        border-top: 1px solid #231f2014;
+        padding: 24px 32px;
+        text-align: center;
+      }
+      .footer-meta {
+        font-family: 'IBM Plex Mono', 'Courier New', monospace;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #231f2080;
+        margin: 0;
+      }
 
-      <div class="voucher-container">
-        <div class="voucher-scratch-pad">
-          <div class="otp-label">Revealed Verification Code</div>
-          <div class="otp-code">${otp}</div>
+      @media (max-width: 640px) {
+        .email-container { margin: 0; border-radius: 0; border: none; box-shadow: none; }
+        .header, .content, .footer { padding-left: 20px; padding-right: 20px; }
+        .otp-code { font-size: 34px; letter-spacing: 6px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="email-container">
+      <div class="header">
+        <p class="eyebrow">Password reset</p>
+        <h1 class="wordmark">ImageLore<span class="dot">.</span></h1>
+      </div>
+
+      <div class="content">
+        <p class="title-text">Reset your password</p>
+
+        <p class="description">
+          Hello <strong>${user.fullName}</strong>, we received a request to reset the
+          password on your ImageLore account. Your verification code is revealed below.
+        </p>
+
+        <div class="voucher-container">
+          <div class="voucher-scratch-pad">
+            <div class="otp-label">Verification code</div>
+            <div class="otp-code">${otp}</div>
+          </div>
+        </div>
+
+        <div class="expiry-note">
+          <p>
+            This code expires in <strong>5 minutes</strong>. If it lapses, request a
+            new one from the reset page.
+          </p>
+        </div>
+
+        <div class="security-notice">
+          <p>
+            <strong>Didn't request this?</strong> You can safely ignore this email.
+            Your password stays unchanged and your account remains secure.
+          </p>
         </div>
       </div>
-      <div class="expiry-note">
-        <p>
-          ⏱️ This code will expire in <strong>5 minutes</strong>
-        </p>
+
+      <div class="footer">
+        <p class="footer-meta">© ${new Date().getFullYear()} ImageLore — Sent because a password reset was requested for your account.</p>
       </div>
-
-      <div class="divider"></div>
-
-      <div class="security-notice">
-        <p>
-          🛡️ <strong style="color: #c084fc;">Security Notice:</strong><br>
-          If you didn't request this password reset, please ignore this email. 
-          Your password will remain unchanged and your account is secure.
-        </p>
-      </div>
-
-      <p style="text-align: center; color: #94a3b8; font-size: 14px; margin-top: 30px;">
-        Having trouble? Contact us at 
-        <a href="mailto:support@imagelore.com" style="color: #a78bfa; text-decoration: none;">
-          support@imagelore.com
-        </a>
-      </p>
     </div>
-
-    <div class="footer">
-      <div class="divider" style="margin: 20px 0;"></div>
-      <p style="margin: 10px 0;">
-        <strong style="color: #e2e8f0;">ImageLore Team</strong>
-      </p>
-      <p style="margin: 10px 0; font-size: 12px;">
-        © ${new Date().getFullYear()} ImageLore. All rights reserved.
-      </p>
-      <p style="margin: 10px 0; font-size: 12px; color: #64748b;">
-        You're receiving this email because a password reset was requested for your account.
-      </p>
-    </div>
-  </div>
-</body>
-</html> `,
+  </body>
+  </html>`,
     };
 
     // Send email
