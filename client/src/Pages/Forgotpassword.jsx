@@ -333,7 +333,7 @@ const ForgotPassword = () => {
                     <label className="block text-sm font-semibold text-brand-violet mb-4 text-center">
                       Enter 6-Digit Code
                     </label>
-                    <div className="flex justify-center gap-2 mb-4">
+                    <div className="grid w-full max-w-[280px] grid-cols-6 gap-2 mx-auto mb-4">
                       {otp.map((digit, index) => (
                         <input
                           key={index}
@@ -346,7 +346,7 @@ const ForgotPassword = () => {
                           }
                           onKeyDown={(e) => handleOTPKeyDown(index, e)}
                           onPaste={index === 0 ? handleOTPPaste : undefined}
-                          className="w-11 h-12 text-center text-xl font-bold bg-paper border border-ink-12 rounded-soft text-ink focus:outline-none focus:border-ink-12 focus:ring-2 focus:ring-brand-violet transition-all duration-300"
+                          className="w-full min-w-0 h-11 text-center text-lg font-bold bg-paper border border-ink-12 rounded-soft text-ink focus:outline-none focus:border-ink-12 focus:ring-2 focus:ring-brand-violet transition-all duration-300"
                         />
                       ))}
                     </div>
@@ -534,19 +534,6 @@ const ForgotPassword = () => {
                 </Link>
               </div>
             )}
-          </div>
-
-          {/* Help Text */}
-          <div className="mt-5 text-center">
-            <p className="text-ink-70 text-sm">
-              Need help? Contact our{" "}
-              <a
-                href="mailto:support@imagelore.com"
-                className="text-orange-deep hover:text-orange-deep transition-colors duration-300"
-              >
-                support team
-              </a>
-            </p>
           </div>
         </div>
       </div>
